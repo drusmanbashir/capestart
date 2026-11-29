@@ -1,4 +1,4 @@
-"""Build the moderate-burden bone metastasis sheets: pending (one scan per patient), _annotated and _heavy."""
+"""Build the moderate-burden bone metastasis sheets: the main sheet (one scan per patient, annotated ones marked), _heavy and _duplicates."""
 import argparse
 import re
 from pathlib import Path
@@ -11,8 +11,7 @@ MAX_ROWS = 1000
 KEPT = ["ub_notes", "annotated", "heavy_reason"]
 REPORT = ["report_morphology", "report_burden", "report_evidence", "frame"]
 SHEETS = {
-    "pending": ["case_id", "ub_notes", "path", "annotated", *REPORT],
-    "annotated": ["case_id", "ub_notes", "path", "annotator", "capestart_boxes", *REPORT],
+    "pending": ["case_id", "ub_notes", "path", "annotated", "capestart_boxes", *REPORT],
     "heavy": ["case_id", "ub_notes", "path", "heavy_reason", *REPORT],
     "duplicates": ["case_id", "path", "more_scans", *REPORT],
 }
@@ -133,10 +132,10 @@ def outside_workbook(meta, case_ids):
     return rows
 
 
-def capestart_boxes(output):
-    """Box counts by type prefix (S/L/M) for each case with Capestart markups in their shared Output folder."""
+def capestart_boxes(folders):
+    """Box counts by type prefix (S/L/M) for each case with Capestart markups in any of their returned case folders."""
     boxes = {}
-    for case in Path(output).glob("CV_*"):
+    for case in (c for folder in folders for c in Path(folder).glob("CV_*")):
         prefixes = pd.Series([re.match(r"[A-Za-z]+", m.name)[0].upper() for m in case.glob("*.mrk.json")])
         if len(prefixes):
             counts = prefixes.value_counts().sort_index()
@@ -144,12 +143,12 @@ def capestart_boxes(output):
     return pd.Series(boxes, name="capestart_boxes", dtype=object)
 
 
-def own_segmentations(root):
-    """Case IDs with an entry (file or folder) in the operator's segmentations folder."""
-    names = [p.name for p in Path(root).iterdir()]
+def own_segmentations(roots):
+    """Case IDs with an entry (file or folder) in any of the operator's segmentation folders."""
+    names = [p.name for root in roots for p in Path(root).iterdir()]
     stray = [n for n in names if not re.match(r"CV_\d{8}", n)]
     if stray:
-        raise ValueError(f"Entries in {root} not named by case ID: {stray}")
+        raise ValueError(f"Entries in {roots} not named by case ID: {stray}")
     cases = pd.Index(sorted({n[:11] for n in names}))
     return cases
 
@@ -176,7 +175,7 @@ def same_ct_groups(spine_root, patients):
 
 def read_kept(paths):
     """User-owned columns and current sheet of every case in the existing sheets."""
-    sheets = [pd.read_csv(path, dtype=str).rename(columns={"annotator": "annotated"}).assign(sheet=name)
+    sheets = [pd.read_csv(path, dtype=str).assign(sheet=name)
               for name, path in paths.items() if path.exists()]
     if not sheets:
         return pd.DataFrame(columns=[*KEPT, "sheet"])
@@ -207,8 +206,8 @@ def main(args):
     paths = {name: pending_path.with_name(pending_path.stem + ("" if name == "pending" else f"_{name}") + ".csv")
              for name in SHEETS}
     kept = read_kept(paths)
-    boxes = capestart_boxes(conf["CAPESTART_OUTPUT"])
-    own = own_segmentations(conf["SEGMENTATIONS_ROOT"])
+    boxes = capestart_boxes(conf["CAPESTART_RETURNED"].split(","))
+    own = own_segmentations(conf["SEGMENTATIONS_ROOT"].split(","))
     meta = pd.read_csv(conf["CANCERVERSE_METADATA_CSV"], usecols=["CancerVerse ID", "Patient ID", "exam_date", "report"])
     rows = pd.concat([workbook(conf["BONE_METS_XLSX"]), screened(conf["SCREEN_CSV"], meta)], ignore_index=True)
     extra = outside_workbook(meta, boxes.index.union(kept.index).union(own).difference(rows.case_id))
@@ -217,7 +216,7 @@ def main(args):
             .join(kept, on="case_id"))
     rows["exam_date"] = rows.case_id.map(pd.to_datetime(meta.set_index("CancerVerse ID").exam_date, format="%m-%d-%Y"))
     rows.loc[rows.capestart_boxes.notna() & rows.annotated.isna(), "annotated"] = "capestart"
-    rows.loc[rows.case_id.isin(own) & rows.annotated.isna(), "annotated"] = "other"
+    rows.loc[rows.case_id.isin(own) & rows.annotated.isna(), "annotated"] = "ub"
 
     checks = screen(rows)
     passes = ~checks.any(axis=1)
@@ -257,11 +256,9 @@ def main(args):
 
     frames = {p.stem: str(p) for p in Path(conf["FRAMES_ROOT"]).rglob("CV_*.jpg")}
     rows["frame"] = rows.case_id.map(frames)
-    rows["annotator"] = rows.annotated
-    rows["annotated"] = np.nan
     display = rows.assign(fails=~passes, unrated=~rows.image_burden_0_5.isin([2, 3])).sort_values(
-        ["fails", "unrated", "case_id"]).index
-    masks = {"pending": is_pending, "annotated": is_annotated, "heavy": is_heavy, "duplicates": is_duplicate}
+        ["annotated", "fails", "unrated", "case_id"], na_position="first").index
+    masks = {"pending": is_pending | is_annotated, "heavy": is_heavy, "duplicates": is_duplicate}
     for name, mask in masks.items():
         repeated = rows.patient_id[mask][rows.patient_id[mask].duplicated()]
         if len(repeated):
@@ -277,7 +274,7 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build the moderate-burden bone metastasis sheets")
     parser.add_argument("--out", default=read_conf()["OUT_CSV"],
-                        help="pending CSV; _annotated and _heavy are written beside it, and user columns in all three are kept")
+                        help="main CSV; _heavy and _duplicates are written beside it, and user columns in the main and _heavy sheets are kept")
     args = parser.parse_known_args()[0]
 
 # %%
