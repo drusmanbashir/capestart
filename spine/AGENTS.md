@@ -2,9 +2,9 @@
 
 Score spine tumour burden and type from mid-sagittal CT reformats of the bone lesion cohort. The operator reconciles the results from the spreadsheet.
 
-Tools: see `FUNCTIONS.md` in this folder. Run them with the `dl` environment.
+Run the spine tools with the `dl` environment.
 
-Everything about spine scoring stays in this folder, including its docs, catalogue and config. Add nothing about it at the repo root.
+Everything about spine scoring stays in this folder, including its docs and config. Add nothing about it at the repo root.
 
 ## Where to load and save files
 

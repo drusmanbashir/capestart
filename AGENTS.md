@@ -88,7 +88,6 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 - `.spec/BONES.md`: pointer to the bone dataset rules (`/t/datasets/bonescv/AGENTS.md`: layout, Duplicates rule, moderate-burden sheets, report screening).
 - `.spec/SLICER.md`: Slicer help, including how to load segmentations for my review.
 - `spine/AGENTS.md`: spine burden scoring from mid-sagittal frames.
-- `bones/FUNCTIONS.md`, `spine/FUNCTIONS.md`: tool catalogues.
 
 
 # Active project
