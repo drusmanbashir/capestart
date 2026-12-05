@@ -1,0 +1,8 @@
+{
+  "id": "feedback_ready",
+  "to": "finney.g@capestart.com",
+  "cc": "",
+  "subject": "Next batch: segmentations for review",
+  "thread_subject": "Next batch",
+  "body_html": "Hi Finney,<br><br>I've put segmentations for your review in the feedback_ub folder. Please find the cases and my notes on each below.<br><br>{cases_html}<br><br>For each case, could you please add any missing lesions and fix the existing ones using nnInteractive, then let me know when they are back in the segmentations folder?<br><br>Thanks,<br>Usman"
+}

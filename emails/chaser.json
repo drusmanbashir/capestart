@@ -1,0 +1,8 @@
+{
+  "id": "chaser",
+  "to": "finney.g@capestart.com",
+  "cc": "",
+  "subject": "Next batch: update on {cases}",
+  "thread_subject": "Next batch",
+  "body_html": "Hi Finney,<br><br>I hope you are well. I haven't yet received a return for {cases}, which were shared {days} days ago.<br><br>Could you please send me a short update on where these cases stand and when I can expect them? Please let me know if anything is holding them up.<br><br>Thanks,<br>Usman"
+}

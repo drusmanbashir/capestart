@@ -1,0 +1,8 @@
+{
+  "id": "new_batch",
+  "to": "finney.g@capestart.com",
+  "cc": "",
+  "subject": "Next batch: {n} new CTs",
+  "thread_subject": "Next batch",
+  "body_html": "Hi Finney,<br><br>I've added {n} new bone CTs to the shared images folder and updated the case spreadsheet. The batch is ready for annotation once nnInteractive is available.<br><br>Could you please send me a brief update after completing the first five cases with nnInteractive?<br><br>Thanks,<br>Usman"
+}
