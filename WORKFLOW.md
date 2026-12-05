@@ -13,6 +13,7 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 - Operator review is required for all CapeStart sends. Prepare outbound packs (copies for `/s/insync/capestart/bones/feedback_ub/`, sheet `ub_notes` and an email draft to Finney) only after the operator replies `go <batch>`.
 - Only the runner's folder/sheet scan or an operator reply can set a case state.
 - Acceptance requires a segmentation map. Record `Accepted` or `Revise` in `ub_notes`.
+- CapeStart returns full segmentations (`<case>.seg.nrrd`) only. Boxes exist only in legacy batches 1–2.
 - Brief only on change. Stay silent otherwise.
 
 ## Milestones
@@ -21,7 +22,7 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 | A1 | Case-state scan writes `/s/agent_rw/always_on/wf-capestart/cases.tsv`, one row per case with its state | ai | – | | `/home/ub/code/capestart/run/case_states.py` exits 0 and every case in `/s/insync/capestart/bones/images`, `/s/insync/capestart/bones/segmentations` and `/t/datasets/bonescv/manifest.txt` has a row |
 | A2 | Batch 2 reviewed (18 nnInteractive maps, `/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md`) | human | – | | reply:batch2-ok |
 | A3 | Batch 2 return pack in place | ai prepares, human go | A2 | | All 18 `<case>.seg.nrrd` present in `/s/insync/capestart/bones/feedback_ub` and reply:sent |
-| A4 | Batch 3 returned by CapeStart (24 cases shared 2026-12-02, `/t/datasets/bonescv/spreadsheets/capestart_bone_batch_24_2026-12-03.xlsx`) | human (CapeStart) | – | | Each batch-3 case has `/s/insync/capestart/bones/segmentations/<case>/` (to build) |
+| A4 | Batch 3 returned by CapeStart (24 cases shared 2026-12-02, `/t/datasets/bonescv/spreadsheets/capestart_bone_batch_24_2026-12-03.xlsx`) | human (CapeStart) | – | | Each batch-3 case has `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` |
 | A5 | Radiologist review keeps pace | human | A1 | every: week | `/s/agent_rw/always_on/wf-capestart/cases.tsv` shows no case in `rad_review` longer than `<N>` days |
 | A6 | Next batch proposed when active cases fall below `<K>` | ai proposes, human approves | A1 | every: week | Proposal folder under `/s/agent_rw/assets/capestart/proposal/bones/` and reply:ok |
 | A7 | 100 cases finalised | human | A5 | | `test $(wc -l < /t/datasets/bonescv/manifest.txt) -ge 100` |
@@ -31,13 +32,19 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 A: A2 → A3 · B: A4 · C: P1 (independent). A5 is the only recurring human-time lane.
 
 ## Case states
+Main stream (all new cases; CapeStart returns full segmentations):
 - `candidate` = blank `annotated` field in the case row in `/t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls`.
 - `proposed` = CT in a folder under `/s/agent_rw/assets/capestart/proposal/bones/` awaiting approval.
-- `with_capestart` = CT in `/s/insync/capestart/bones/images/` with no `/s/insync/capestart/bones/segmentations/<case>/`.
-- `boxes_returned` = `/s/insync/capestart/bones/segmentations/<case>/` holds only `.mrk.json` files.
-- `correction_out` = `/s/insync/capestart/bones/feedback_ub/<case>.seg.nrrd` is newer than any `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd`, or latest `ub_notes` = `Revise`.
-- `rad_review` = `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` is newer than `/s/insync/capestart/bones/feedback_ub/<case>.seg.nrrd`, with no verdict.
+- `with_capestart` = CT in `/s/insync/capestart/bones/images/`, no returned `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` and no map in `/s/insync/capestart/bones/feedback_ub/`.
+- `capestart_review` = `/s/insync/capestart/bones/feedback_ub/<case>.seg.nrrd` sent for CapeStart to review and correct (after a `Revise`, or a legacy map entering the stream), not yet returned.
+- `rad_review` = CapeStart's `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` returned, no verdict.
 - `final` = case in `/t/datasets/bonescv/manifest.txt`.
+- `Accepted` → filed → `final`; `Revise` → map to `/s/insync/capestart/bones/feedback_ub/` → `capestart_review`.
+
+Legacy box stream (batches 1–2 only; closes when empty):
+- `boxes_returned` = `/s/insync/capestart/bones/segmentations/<case>/` holds CapeStart boxes (`.mrk.json`), no map yet.
+- `map_draft` = operator's nnInteractive map made from the boxes, awaiting the operator's check (batch 2: `/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/`).
+- When the checked map is placed in `/s/insync/capestart/bones/feedback_ub/`, the case joins the main stream at `capestart_review`.
 
 ## Open questions
 - What should P1 compare each `/t/datasets/bonespublic` label against to call a lesion missed (FN) or wrong (FP)?
