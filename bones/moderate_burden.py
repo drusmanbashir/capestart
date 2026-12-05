@@ -231,7 +231,7 @@ def main(args):
     patients = universe.set_index("case_id").patient_id
     group = rows.case_id.map(same_ct_groups(conf["SPINE_WORK_ROOT"], patients)).fillna(rows.patient_id)
     candidate = ~is_annotated & ~is_heavy & (passes | curated)
-    rows["path"] = conf["CT_ROOT"] + "/" + rows.case_id + "/ct.nii.gz"
+    rows["path"] = conf["CT_ROOT"] + "/" + rows.case_id + ".nii.gz"
     involved = group.isin(group[candidate | is_annotated | is_heavy])
     unavailable = pd.Series(np.zeros(len(rows), dtype=bool), index=rows.index)
     unavailable[involved] = np.array([ct_unavailable(p) for p in rows.path[involved]], dtype=bool)

@@ -73,7 +73,7 @@ def prepare(conf, work, batch_size):
     unscreened = meta[~meta["CancerVerse ID"].isin(screened)]
     hits = unscreened[unscreened.report.str.contains(KEYWORDS)]
     keep = hits[~hits.report.map(high_burden)].set_index("CancerVerse ID").report
-    usable = [not ct_unavailable(f"{conf['CT_ROOT']}/{case}/ct.nii.gz") for case in keep.index]
+    usable = [not ct_unavailable(f"{conf['CT_ROOT']}/{case}.nii.gz") for case in keep.index]
     print(f"left out for no usable CT: {sorted(keep.index[[not u for u in usable]])}")
     keep = keep[usable]
     work.mkdir(parents=True)

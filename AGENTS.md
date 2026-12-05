@@ -36,7 +36,7 @@ A case travels: SRC → PROP (selected) → `OF/images/` (shared; annotated, rev
 ## Naming (everywhere)
 *case_id* will typically be a prefix-hyphen-numeric suffix. 
 - Every case file has the case_id at the start of its name: `{case_id}[_{suffix}].{ext}`. A case with several files gets one `{case_id}/` folder instead.
-- Scan: `{case_id}.nii.gz`. A source at `{case_id}/ct.nii.gz` is renamed when it is copied.
+- Scan: `{case_id}.nii.gz`.
 - Format: see File Format.
 - Folder names are fixed (below). No extra folders, dated folders, per-person folders or nested copies.
 
@@ -51,17 +51,16 @@ A case travels: SRC → PROP (selected) → `OF/images/` (shared; annotated, rev
 Other lasting Capestart files of mine go under `/s/agent_rw/assets/capestart/`.
 
 ## OF: `/s/insync/capestart/{organ}/`
-The shared root has one folder per organ. Besides those it holds only the training package (README, guides, `slicer/`).
+The shared root `/s/insync/capestart/` has one folder per organ. Besides those it holds only the training package: `tutorials/` (guides, videos), README, `slicer/`. Every organ and future dataset uses this same layout.
 
 | Path | Written by | Holds |
 |---|---|---|
 | `images/{case_id}.nii.gz` | me | active scans only (to annotate or under review) |
-| `segmentations/` | Capestart | their output, named as in Naming. We never write here. |
-| `feedback_ub/` | me | correction assets named by case_id; otherwise a `feedback_note.txt` describing the current cycle |
+| `segmentations/{case_id}/` | Capestart | their output: boxes (`.mrk.json`), Slicer scene, corrected `{case_id}.seg.nrrd`. We never write here. |
+| `feedback_ub/` | me | any segmentation awaiting Capestart review (`{case_id}.seg.nrrd`) and correction assets, named by case_id; otherwise a `feedback_note.txt` describing the current cycle |
 | Capestart sheet | both | one row per case; paths relative to OF (`images/{case_id}.nii.gz`); no frame column |
-| guides (PDF, video) | me | annotation instructions |
 
-Never in OF: JPGs, accepted cases (they move to DS), copies of scans.
+Never in OF: JPGs, accepted cases (they move to DS), copies of scans, my own segmentations (DS `segmentations/`).
 
 Shared sheet columns: `path`, `ub_notes`, `capestart_notes`, `annotated`.
 
@@ -107,6 +106,8 @@ Select → share → review → move accepted cases out. All paths and names fol
 ## 2. Sharing cases with Capestart
 - Copy each approved scan to `OF/images/` and add it to the Capestart sheet in OF.
 - Keep a copy of the batch sheet in `DS/spreadsheets/` (e.g. `capestart_bone_batch_<n>_<yyyy-mm-dd>.xlsx`).
+- Shared cases are marked also in  the source dataset spreadsheet. For bonescv, that is /t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls
+ - The annotated column is marked capestart for all cases in images/
 
 ## 3. Reviewing cases
 Capestart annotate the cases in `OF/images/` and update the sheet in OF. I review each case (load it as in `.spec/SLICER.md`). The outcome is *Accept* or *Correct*; it goes in the batch review sheet in `DS/spreadsheets/` (`<batch sheet>_review.xlsx`).
@@ -123,7 +124,7 @@ Acceptance applies to a segmentation map, never to bounding boxes alone: a case 
 
 ## 4. Moving accepted cases out
 - Move the case out of `OF/images/` into DS.
-- In DS, file the image and a same-named label map as `DS/AGENTS.md` says (convert the segmentation if needed; check its geometry against the CT). Keep the filed segmentation in `DS/segmentations/` as well.
+- In DS, file the image and a same-named label map as `DS/AGENTS.md` says (convert the segmentation if needed; check its geometry against the CT). Keep the filed segmentation in `DS/segmentations/` as well, and move the case's `OF/segmentations/{case_id}/` folder there beside it.
 - Add the case_id to `DS/manifest.txt` (case IDs only).
 - Spreadsheets: update both the Capestart sheet in OF and the source sheet in DS (bones: `annotated` = `capestart`, acceptance in `ub_notes`). I sometimes do this myself; check first and fill in only what I have not.
 
