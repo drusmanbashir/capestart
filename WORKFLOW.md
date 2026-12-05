@@ -57,6 +57,7 @@ Legacy box stream (batches 1–2 only; closes when empty):
 - 2026-12-05 · Count only finalised `/t/datasets/bonescv` cases. Keep `/t/datasets/bonespublic` outside the count until P1 rules it in. · operator chat
 - 2026-12-05 · Shared-folder layout reconciled to `/home/ub/code/capestart/AGENTS.md`. Finney asked to keep to it. · operator chat
 - 2026-12-05 · Operator review required for all CapeStart sends. · operator chat
+- 2026-12-05 · The 80 CTs shared 2026-11-13 are the rest of the CapeStart batch. Whether CapeStart continues is decided on cost after 30–50 more returned cases. · operator chat
 
 <!-- status:begin (runner-written) -->
 <!-- status:end -->
