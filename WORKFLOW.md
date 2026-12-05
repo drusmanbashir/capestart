@@ -1,0 +1,55 @@
+# capestart — bone lesion dataset via CapeStart
+agent: wf-capestart
+
+## Goal
+Finalise at least 100 bone-metastasis CTs in `/t/datasets/bonescv/images/` and `/t/datasets/bonescv/lms/` and list them in `/t/datasets/bonescv/manifest.txt`. Only finalised `/t/datasets/bonescv` cases count. `/t/datasets/bonespublic` is eligible only if P1 rules it in.
+Serves: Barts test-set screening goal (April/May 2027).
+
+## Deadline
+Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
+
+## Rules (operator)
+- Follow the layout and review cycle in `/home/ub/code/capestart/AGENTS.md`. The shared folder contains `/s/insync/capestart/bones/images/`, `/s/insync/capestart/bones/segmentations/{case_id}/`, `/s/insync/capestart/bones/feedback_ub/` and the sheet. Tutorials are at `/s/insync/capestart/tutorials`. `/s/insync/capestart` and the shared sheet are read-only for the agent.
+- Operator review is required for all CapeStart sends. Prepare outbound packs (copies for `/s/insync/capestart/bones/feedback_ub/`, sheet `ub_notes` and an email draft to Finney) only after the operator replies `go <batch>`.
+- Only the runner's folder/sheet scan or an operator reply can set a case state.
+- Acceptance requires a segmentation map. Record `Accepted` or `Revise` in `ub_notes`.
+- Brief only on change. Stay silent otherwise.
+
+## Milestones
+| id | milestone | owner | depends | due | check |
+|----|-----------|-------|---------|-----|-------|
+| A1 | Case-state scan writes `/s/agent_rw/always_on/wf-capestart/cases.tsv`, one row per case with its state | ai | – | | `/home/ub/code/capestart/run/case_states.py` exits 0 and every case in `/s/insync/capestart/bones/images`, `/s/insync/capestart/bones/segmentations` and `/t/datasets/bonescv/manifest.txt` has a row |
+| A2 | Batch 2 reviewed (18 nnInteractive maps, `/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md`) | human | – | | reply:batch2-ok |
+| A3 | Batch 2 return pack in place | ai prepares, human go | A2 | | All 18 `<case>.seg.nrrd` present in `/s/insync/capestart/bones/feedback_ub` and reply:sent |
+| A4 | Batch 3 returned by CapeStart (24 cases shared 2026-12-02, `/t/datasets/bonescv/spreadsheets/capestart_bone_batch_24_2026-12-03.xlsx`) | human (CapeStart) | – | | Each batch-3 case has `/s/insync/capestart/bones/segmentations/<case>/` (to build) |
+| A5 | Radiologist review keeps pace | human | A1 | every: week | `/s/agent_rw/always_on/wf-capestart/cases.tsv` shows no case in `rad_review` longer than `<N>` days |
+| A6 | Next batch proposed when active cases fall below `<K>` | ai proposes, human approves | A1 | every: week | Proposal folder under `/s/agent_rw/assets/capestart/proposal/bones/` and reply:ok |
+| A7 | 100 cases finalised | human | A5 | | `test $(wc -l < /t/datasets/bonescv/manifest.txt) -ge 100` |
+| P1 | Audit FP/FN and variety of labels in `/t/datasets/bonespublic` (110 CTs, spine only: 72 spinemm myeloma, 38 Zenodo spine mets, class set per case) | ai drafts, human rules | – | | reply:include or reply:exclude |
+
+## Lanes
+A: A2 → A3 · B: A4 · C: P1 (independent). A5 is the only recurring human-time lane.
+
+## Case states
+- `candidate` = blank `annotated` field in the case row in `/t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls`.
+- `proposed` = CT in a folder under `/s/agent_rw/assets/capestart/proposal/bones/` awaiting approval.
+- `with_capestart` = CT in `/s/insync/capestart/bones/images/` with no `/s/insync/capestart/bones/segmentations/<case>/`.
+- `boxes_returned` = `/s/insync/capestart/bones/segmentations/<case>/` holds only `.mrk.json` files.
+- `correction_out` = `/s/insync/capestart/bones/feedback_ub/<case>.seg.nrrd` is newer than any `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd`, or latest `ub_notes` = `Revise`.
+- `rad_review` = `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` is newer than `/s/insync/capestart/bones/feedback_ub/<case>.seg.nrrd`, with no verdict.
+- `final` = case in `/t/datasets/bonescv/manifest.txt`.
+
+## Open questions
+- What should P1 compare each `/t/datasets/bonespublic` label against to call a lesion missed (FN) or wrong (FP)?
+- What weekly review capacity (cases/week) sets `<N>` in A5?
+- How many days without a return before chasing CapeStart?
+- What active case count sets the next-batch trigger `<K>`?
+- What are the exact deadline dates?
+
+## Decisions
+- 2026-12-05 · Count only finalised `/t/datasets/bonescv` cases. Keep `/t/datasets/bonespublic` outside the count until P1 rules it in. · operator chat
+- 2026-12-05 · Shared-folder layout reconciled to `/home/ub/code/capestart/AGENTS.md`. Finney asked to keep to it. · operator chat
+- 2026-12-05 · Operator review required for all CapeStart sends. · operator chat
+
+<!-- status:begin (runner-written) -->
+<!-- status:end -->

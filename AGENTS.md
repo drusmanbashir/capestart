@@ -87,6 +87,10 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 - `.spec/BONES.md`: pointer to the bone dataset rules (`/t/datasets/bonescv/AGENTS.md`: layout, Duplicates rule, moderate-burden sheets, report screening).
 - `.spec/SLICER.md`: Slicer help, including how to load segmentations for my review.
 - `spine/AGENTS.md`: spine burden scoring from mid-sagittal frames.
+- `WORKFLOW.md`: goal, milestones, case states of the always-on workflow `wf-capestart`.
+- `run/case_states.py`: case-state scan → ledger.
+- `run/file_case.py`: file an accepted case into DS.
+- `run/email_draft.py` + `emails/`: CapeStart email templates → Gmail draft, never sent.
 
 
 # Active project
