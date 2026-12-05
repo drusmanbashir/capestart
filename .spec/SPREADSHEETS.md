@@ -19,7 +19,7 @@ Note: annotated is kept empty by moving annotated cases into the Annotated sprea
 Max 1000 rows per CSV. A larger table is written as numbered parts (`<name>_1.csv`, `<name>_2.csv`, ...).
 
 # Shared CapeStart sheet
-The sheet in OF (bones: tab `cases` of `/s/insync/capestart/bones/bone_mets_moderate_burden_100.gdsheet`). Binds everyone who writes it: CapeStart, the operator, agent sessions. The scan reads it by header name and never guesses; a cell that breaks a rule is reported in the brief (row, column, value, rule) and that case gets no state change until it is fixed.
+The sheet in OF (bones: tab `cases` of `/s/insync/capestart/bones/bone_mets_moderate_burden_100.gdsheet`). Binds everyone who writes it: CapeStart, the operator, agent sessions. The scan reads it by header name and never guesses. A cell that breaks a rule is raised in the brief (row, column, value, rule) and that value is not used; the case's state from its files still updates. This also catches past mistakes.
 
 | Column | Written by | Allowed values | Read as |
 |---|---|---|---|
