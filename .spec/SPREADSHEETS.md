@@ -24,7 +24,7 @@ The sheet in OF (bones: tab `cases` of `/s/insync/capestart/bones/bone_mets_mode
 | Column | Written by | Allowed values | Read as |
 |---|---|---|---|
 | `path` | operator, when sharing | `images/<case_id>.nii.gz`; unique; never edited after sharing | case ID |
-| `annotated` | CapeStart sets `CS` when they return; operator sets `UB` | blank (pending), `CS` (CapeStart has annotated) or `UB` (operator finishes the case) | `UB` → `with_operator`; `CS` with no return folder, or a return folder with a blank cell, is raised |
+| `annotated` | operator | who will annotate: blank (pending), `CS` (CapeStart) or `UB` (operator) | `UB` → `with_operator`; a CapeStart return on a row that is not `CS` is raised |
 | `ub_notes` | operator | blank, or the current verdict as the first word: `Accepted` or `Revise` (any case), then free text | verdict = first word only; a cell holding "accept" or "revis" elsewhere is reported |
 | `capestart_notes` | CapeStart | free text | not parsed |
 | `report_morphology` | agent session, at proposal | `lytic`, `blastic`, `mixed`, `unspecified` | not parsed |
