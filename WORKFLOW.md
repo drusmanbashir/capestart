@@ -35,7 +35,8 @@ A: A2 → A3 · B: A4 · C: P1 (independent). A5 is the only recurring human-tim
 Main stream (all new cases; CapeStart returns full segmentations):
 - `candidate` = blank `annotated` field in the case row in `/t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls`.
 - `proposed` = CT in a folder under `/s/agent_rw/assets/capestart/proposal/bones/` awaiting approval.
-- `with_capestart` = CT in `/s/insync/capestart/bones/images/`, no returned `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` and no map in `/s/insync/capestart/bones/feedback_ub/`.
+- `with_operator` = `annotated` = `UB` in the shared sheet, no verdict: the operator segments the case.
+- `with_capestart` = `annotated` = `CS`, CT in `/s/insync/capestart/bones/images/`, no returned `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` and no map in `/s/insync/capestart/bones/feedback_ub/`.
 - `capestart_review` = `/s/insync/capestart/bones/feedback_ub/<case>.seg.nrrd` sent for CapeStart to review and correct (after a `Revise`, or a legacy map entering the stream), not yet returned.
 - `rad_review` = CapeStart's `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` returned, no verdict.
 - `final` = case in `/t/datasets/bonescv/manifest.txt`.
@@ -57,6 +58,7 @@ Legacy box stream (batches 1–2 only; closes when empty):
 - 2026-12-05 · Count only finalised `/t/datasets/bonescv` cases. Keep `/t/datasets/bonespublic` outside the count until P1 rules it in. · operator chat
 - 2026-12-05 · Shared-folder layout reconciled to `/home/ub/code/capestart/AGENTS.md`. Finney asked to keep to it. · operator chat
 - 2026-12-05 · Operator review required for all CapeStart sends. · operator chat
+- 2026-12-05 · Cases marked `UB` are finished by the operator. Shared-sheet values follow `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet for everyone. · operator chat
 - 2026-12-05 · The 80 CTs shared 2026-11-13 are the rest of the CapeStart batch. Whether CapeStart continues is decided on cost after 30–50 more returned cases. · operator chat
 
 <!-- status:begin (runner-written) -->

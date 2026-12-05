@@ -62,7 +62,7 @@ The shared root `/s/insync/capestart/` has one folder per organ. Besides those i
 
 Never in OF: JPGs, accepted cases (they move to DS), copies of scans, my own segmentations (DS `segmentations/`).
 
-Shared sheet columns: `path`, `ub_notes`, `capestart_notes`, `annotated`.
+Shared sheet columns and allowed values: `.spec/SPREADSHEETS.md` § Shared CapeStart sheet.
 
 ## DS: the dataset folder
 Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations/`, `spreadsheets/`, `manifest.txt`).

@@ -17,3 +17,21 @@ Note: annotated is kept empty by moving annotated cases into the Annotated sprea
 
 # Size
 Max 1000 rows per CSV. A larger table is written as numbered parts (`<name>_1.csv`, `<name>_2.csv`, ...).
+
+# Shared CapeStart sheet
+The sheet in OF (bones: tab `cases` of `/s/insync/capestart/bones/bone_mets_moderate_burden_100.gdsheet`). Binds everyone who writes it: CapeStart, the operator, agent sessions. The scan reads it by header name and never guesses; a cell that breaks a rule is reported in the brief (row, column, value, rule) and that case gets no state change until it is fixed.
+
+| Column | Written by | Allowed values | Read as |
+|---|---|---|---|
+| `path` | operator, when sharing | `images/<case_id>.nii.gz`; unique; never edited after sharing | case ID |
+| `annotated` | operator | `CS` (CapeStart segments; the default when shared) or `UB` (operator segments) | who must produce the map; blank is invalid |
+| `ub_notes` | operator | blank, or the current verdict as the first word: `Accepted` or `Revise` (any case), then free text | verdict = first word only; a cell holding "accept" or "revis" elsewhere is reported |
+| `capestart_notes` | CapeStart | free text | not parsed |
+| `report_morphology` | agent session, at proposal | `lytic`, `blastic`, `mixed`, `unspecified` | not parsed |
+| `report_burden`, `report_evidence` | agent session, at proposal | free text | not parsed |
+| `date_added` | operator, when sharing | `YYYY-MM-DD`, the day the CT went into `images/`; blank only for rows shared before 2026-12-03 | batch date |
+
+- Return status comes from the files in `segmentations/` and `feedback_ub/`, never from the sheet.
+- One row per case. Rows are never deleted; an accepted case keeps its row with `Accepted`.
+- A new verdict replaces the first word; history is kept by the scan, not in the cell.
+- No new, renamed or merged columns without the operator.

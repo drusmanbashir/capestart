@@ -27,7 +27,7 @@ Purpose: days in state per case (A5), and the date a case entered its state.
 | T2.4 | Proposed and shared overlap (all 24 of 2026-12-02); old proposal dirs could reopen a rejected case | `/s/agent_rw/assets/capestart/proposal/bones/2026-12-02/images`; `/home/ub/code/annotation_tools/handoffs/20261124T233351Z-capestart-nni-bonescv.md:26` | precedence final > shared > proposed; a proposal directory alone cannot reopen a rejected case or satisfy A6 | open |
 | T2.5 | Accepted case has no state until filed | `/home/ub/code/capestart/run/file_case.py` only prints a reminder | state `accepted_awaiting_filing` | open |
 | T2.7 | `/s/insync/capestart/bones/images` holds 128 CTs: 24 returned folders, 24 batch 3, and 80 shared 2026-11-13 (all in the sheet `cases` tab; 14 marked `CS` with no return folder, 4 `UB`, 62 blank) | `/s/insync/capestart/bones/images`; shared sheet `cases` tab | ruled 2026-12-05: the 80 are the rest of the CapeStart batch → `with_capestart`; the brief flags a `CS` mark with no return folder | done |
-| T2.8 | CV_00000417, CV_00001553, CV_00007473 are in `images/` with no return folder and have operator maps in DS, so they scan as with_capestart | `/t/datasets/bonescv/segmentations/`; `/home/ub/code/capestart/WORKFLOW.md:38` | an operator map not yet in feedback_ub = `map_draft`, wherever it lives; it outranks with_capestart | open |
+| T2.8 | CV_00000063, CV_00000417, CV_00001553, CV_00007473 are marked `UB`; three have operator maps in DS, one has none | `/t/datasets/bonescv/segmentations/`; shared sheet `annotated` | ruled 2026-12-05: `UB` = operator finishes the case → `with_operator` until a verdict | done |
 | T2.9 | Proposal folder holds 20 CTs, 15 shared; the other 5 stay proposed forever | `/s/agent_rw/assets/capestart/proposal/bones/2026-11-24/images`; `/t/datasets/bonescv/AGENTS.md:41` | trash proposal CT copies after sharing; the 5 unshared get an explicit decision per CT | open |
 
 ## T3 Verdict source
@@ -36,7 +36,7 @@ Purpose: days in state per case (A5), and the date a case entered its state.
 |---|---|---|---|---|
 | T3.1 | Two verdict homes: shared sheet `ub_notes` vs DS batch review workbook; the inspected workbook describes CT selection and its 20 IDs have zero overlap with the 18 batch-2 maps | `/home/ub/code/capestart/AGENTS.md:117`; `/t/datasets/bonescv/spreadsheets/capestart_bone_batch_20_2026-11-24_review.xlsx:2` | one home: shared sheet `ub_notes`, matched by case ID; the review record rule stays until the operator changes it | ruling |
 | T3.2 | Verdict does not name the map version accepted (`CV_00011169` has distinct operator and feedback maps) | `/home/ub/code/capestart/AGENTS.md:127`; `/home/ub/code/capestart/run/file_case.py:38` | the filing tool prints path, mtime and sha256 of the map; the operator's `--apply` is the confirmation; no hash stored at scan time | open |
-| T3.3 | `ub_notes` holds free text | `/home/ub/code/capestart/AGENTS.md:117` | match a leading `Accepted` / `Revise` token only | open |
+| T3.3 | `ub_notes` holds free text | `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet | per the sheet rules: first word `Accepted` / `Revise`, any case; misplaced verdict words reported | open |
 
 ## T4 Milestones and checks
 
