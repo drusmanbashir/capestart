@@ -15,6 +15,9 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 - Acceptance requires a segmentation map. Record `Accepted` or `Revise` in `ub_notes`.
 - CapeStart returns full segmentations (`<case>.seg.nrrd`) only. Boxes exist only in legacy batches 1–2.
 - Brief only on change. Stay silent otherwise.
+- Email record: each wake reads the CapeStart threads in drusmanbashir@gmail.com (mail to or from `@capestart.com`), read-only. Every request or commitment in them becomes a task in `/s/agent_rw/always_on/wf-capestart/tasks.tsv` (opened, owner CS or UB, what, source message date and sender, chase date, status). A task is marked done only when a later email or a file in the shared folder settles it, and the brief quotes that evidence.
+- Chasers: when a CapeStart task passes its chase date unanswered, the agent drafts a chaser in the same thread. Every email goes out only after the operator approves it, and only from drusmanbashir@gmail.com, never gorlani123@gmail.com.
+- CapeStart sends a weekly progress update (cases done, hours). A missing update is a CapeStart task to chase.
 
 ## Milestones
 | id | milestone | owner | depends | due | check |

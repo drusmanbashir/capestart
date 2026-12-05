@@ -81,10 +81,22 @@ Draft; draft path untested; rows open.
 
 | ID | Issue | Evidence | Proposed fix | Status |
 |---|---|---|---|---|
-| T7.3 | Keep this tool? Gmail draft creation is outside the runner's write permissions | `/home/ub/code/agent/spec/always_on_agents.md:106` | operator decides; not a prerequisite for the scanner; the runner prepares draft text, a session writes it | ruling |
+| T7.3 | Keep this tool? Gmail draft creation is outside the runner's write permissions | `/home/ub/code/agent/spec/always_on_agents.md:106` | ruled 2026-12-05: kept; the runner prepares chasers and replies, each sent only on operator approval from drusmanbashir@gmail.com | done |
 | T7.1 | Takes the first "Next batch" thread; may reply in the wrong one | `/home/ub/code/capestart/run/email_draft.py:29,67` | fail unless exactly one matching thread; no thread id in tracked files; offline preview stays offline | open |
 | T7.2 | Template subject never reaches the draft; preview Cc differs from the real draft | `/home/ub/code/capestart/run/email_draft.py:68,73` | delete subject from templates; real drafts print actual To, Cc and subject | open |
 | T7.4 | Plain-text part keeps HTML entities | `/home/ub/code/capestart/run/email_draft.py` | `html.unescape` after stripping tags | open |
+
+## T9 Email record and chasers
+
+Rules: `/home/ub/code/capestart/WORKFLOW.md` § Rules (email record, chasers, weekly update).
+
+| ID | Issue | Evidence | Proposed fix | Status |
+|---|---|---|---|---|
+| T9.1 | Mail reader: CapeStart threads only, drusmanbashir account; gorlani123 copies of the same message appear in the threads | `/home/ub/code/agent/agent/pa/run/read_emails.py`; thread "Next batch" 2026-11-27 (gorlani123 and drusmanbashir copies) | query `from:capestart.com OR to:capestart.com` on the drusmanbashir token; skip messages from gorlani123 | open |
+| T9.2 | Interpreting a request into a task needs a model; a wrong close hides a debt | `/home/ub/code/agent/spec/always_on_plan.md` §1 (agent never grades its own work) | the model opens and closes tasks only with a quoted message or a file path as evidence; the brief shows each change with its quote | open |
+| T9.3 | First scan must find the open items in the 2026-11-25 and 2026-12-02/03 emails | "Next batch" thread | expected tasks: CS setup summary before starting (11-25); CS six batch-1 cases (11-25); CS update after five batch-3 cases with hands-on time per case (12-03); CS VM ready notice (Rufus, 12-03); UB start date and approval of the revised cost estimate (Finney, 12-02) | open |
+| T9.4 | Chase dates are unset | `/home/ub/code/capestart/WORKFLOW.md` § Open questions | operator sets the default days before a chaser | ruling |
+| T9.5 | Weekly update not yet requested from CapeStart | none in the threads | one email asking for a weekly update, sent on operator approval | open |
 
 ## T8 Shared runner (plan M1–M3)
 
