@@ -449,7 +449,7 @@ class Scan:
                 fresh_return, fb, private_map, case in final, proposed.get(case), case in candidates)
             if new_state is None:
                 continue
-            changed = (old.get("state"), old.get("sha256")) != (new_state, sha)
+            changed = (old.get("state"), old.get("sha256")) != (new_state, sha) or (entry and not old.get("entry"))
             if changed:
                 current.update(state=new_state, entry=entry, evidence=evidence, sha256=sha)
                 self.log(case, current, "state", evidence, sha)
@@ -561,8 +561,8 @@ class Scan:
         if box_evidence:
             path = private or box_evidence
             evidence, at = self.file_event(path)
-            return ("map_draft" if private else "box_only",
-                    at[:10] if at else None, evidence, None)
+            at = at or datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat()
+            return "map_draft" if private else "box_only", at[:10], evidence, None
         if scan:
             return "with_capestart", share_day, self.paths.name(scan), None
         if boxes or current.get("return"):
