@@ -27,3 +27,5 @@ Every new message must be opened, closed against or skipped. A message left unha
 
 ## Bench
 `run/sim_capestart.py bench --models <list> --scenarios <list>`: per model, task-field PASS rate against the oracle, rejected tool calls, unhandled messages, tokens and wall time. The operator picks the cheapest model that is reliable.
+
+Rounds: after each bench, Codex Astra (read-only) reviews every failed check and classifies it as an agent fault (the model misread a message the tools and prompt made clear) or a harness fault (unclear tool contract, missing validation, misleading prompt, wrong oracle). Harness faults are fixed, then the bench reruns. Rounds stop when a review finds no harness fault, or after 4 rounds; the operator then picks the model.
