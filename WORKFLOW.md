@@ -2,7 +2,7 @@
 agent: wf-capestart
 
 ## Goal
-Finalise at least 100 bone-metastasis CTs in `/t/datasets/bonescv/images/` and `/t/datasets/bonescv/lms/` and list them in `/t/datasets/bonescv/manifest.txt`. Only finalised `/t/datasets/bonescv` cases count. `/t/datasets/bonespublic` is eligible only if P1 rules it in.
+Finalise at least 100 bone-metastasis CTs in `/t/datasets/bonescv/images/` and `/t/datasets/bonescv/lms/` and list them in `/t/datasets/bonescv/manifest.txt`. Only finalised `/t/datasets/bonescv` cases count. `/t/datasets/bonespublic` never counts.
 Serves: Barts test-set screening goal (April/May 2027).
 
 ## Deadline
@@ -18,7 +18,9 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 - Pending-work reminder: every 3 days, the brief lists the operator's pending work (cases in `rad_review`, `map_draft` and `with_operator`, and open UB tasks), each with how long it has waited.
 - Email record: each wake reads the CapeStart threads in drusmanbashir@gmail.com (mail to or from `@capestart.com`), read-only. Every request or commitment in them becomes a task in `/s/agent_rw/always_on/wf-capestart/tasks.tsv` (opened, owner CS or UB, what, source message date and sender, chase date, status). A task is marked done only when a later email or a file in the shared folder settles it, and the brief quotes that evidence.
 - Chasers: when a CapeStart task passes its chase date unanswered, the agent drafts a chaser in the same thread. Every email goes out only after the operator approves it, and only from drusmanbashir@gmail.com, never gorlani123@gmail.com.
-- CapeStart sends a weekly progress update (cases done, hours). A missing update is a CapeStart task to chase.
+- CapeStart sends a weekly progress update (cases done, hours) every Friday, the first on 2026-12-11. A missing update is a CapeStart task to chase.
+- Chase dates: 2 working days after a due date passes; 5 working days after an undated promise. Weekends do not count.
+- Brief: weekdays 07:30, Telegram.
 
 ## Milestones
 | id | milestone | owner | depends | due | check |
@@ -28,12 +30,11 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 | A3 | Batch 2 return pack in place | ai prepares, human go | A2 | | All 18 `<case>.seg.nrrd` present in `/s/insync/capestart/bones/feedback_ub` and reply:sent |
 | A4 | Batch 3 returned by CapeStart (24 cases shared 2026-12-03, `/t/datasets/bonescv/spreadsheets/capestart_bone_batch_24_2026-12-03.xlsx`) | human (CapeStart) | – | | Each batch-3 case has `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` |
 | A5 | Radiologist review keeps pace | human | A1 | every: week | `/s/agent_rw/always_on/wf-capestart/cases.tsv` shows no case in `rad_review` longer than 3 days |
-| A6 | Next batch proposed when active cases fall below `<K>` | ai proposes, human approves | A1 | every: week | Proposal folder under `/s/agent_rw/assets/capestart/proposal/bones/` and reply:ok |
+| A6 | Next batch proposed when cases with CapeStart (`annotated` blank or `CS`, not returned) fall below 10 | ai proposes, human approves | A1 | every: week | Proposal folder under `/s/agent_rw/assets/capestart/proposal/bones/` and reply:ok |
 | A7 | 100 cases finalised | human | A5 | | `test $(wc -l < /t/datasets/bonescv/manifest.txt) -ge 100` |
-| P1 | Audit FP/FN and variety of labels in `/t/datasets/bonespublic` (110 CTs, spine only: 72 spinemm myeloma, 38 Zenodo spine mets, class set per case) | ai drafts, human rules | – | | reply:include or reply:exclude |
 
 ## Lanes
-A: A2 → A3 · B: A4 · C: P1 (independent). A5 is the only recurring human-time lane.
+A: A2 → A3 · B: A4 (independent). A5 is the only recurring human-time lane.
 
 ## Case states
 Main stream (all new cases; CapeStart returns full segmentations):
@@ -52,17 +53,15 @@ Legacy box stream (batches 1–2 only; closes when empty):
 - When the checked map is placed in `/s/insync/capestart/bones/feedback_ub/`, the case joins the main stream at `capestart_review`.
 
 ## Open questions
-- What should P1 compare each `/t/datasets/bonespublic` label against to call a lesion missed (FN) or wrong (FP)?
-- How many days without a return before chasing CapeStart?
-- What active case count sets the next-batch trigger `<K>`?
 - What are the exact deadline dates?
 
 ## Decisions
-- 2026-12-05 · Count only finalised `/t/datasets/bonescv` cases. Keep `/t/datasets/bonespublic` outside the count until P1 rules it in. · operator chat
+- 2026-12-05 · Count only finalised `/t/datasets/bonescv` cases. `/t/datasets/bonespublic` never counts. · operator chat
 - 2026-12-05 · Shared-folder layout reconciled to `/home/ub/code/capestart/AGENTS.md`. Finney asked to keep to it. · operator chat
 - 2026-12-05 · Operator review required for all CapeStart sends. · operator chat
 - 2026-12-05 · Cases marked `UB` are finished by the operator. Shared-sheet values follow `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet for everyone. · operator chat
 - 2026-12-06 · Pending operator work is reminded every 3 days; A5 limit = 3 days in `rad_review`. · operator chat
+- 2026-12-06 · Next batch proposed below 10 cases with CapeStart; P1 dropped; weekly update Fridays from 2026-12-11; chasers after 2 working days (dated) or 5 (undated); brief weekdays 07:30 Telegram; unattended daily runs capped at 300k tokens. · operator chat
 - 2026-12-05 · The 80 CTs shared 2026-11-13 are the rest of the CapeStart batch. Whether CapeStart continues is decided on cost after 30–50 more returned cases. · operator chat
 
 <!-- status:begin (runner-written) -->
