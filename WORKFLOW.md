@@ -83,7 +83,7 @@ Rows are never deleted from SRC or the shared sheet. A case is counted only once
 - 2026-12-06 · Pending operator work is reminded every 3 days; A5 limit = 3 days in `rad_review`. · operator chat
 - 2026-12-06 · Next batch proposed below 10 cases with CapeStart; P1 dropped; weekly update Fridays from 2026-12-11; chasers after 2 working days (dated) or 5 (undated); brief weekdays 07:30 Telegram; unattended daily runs capped at 300k tokens. · operator chat
 - 2026-12-06 · Harness bench dropped. Shadow period to 2027-01-07: codex Luna live, a free local model shadows each wake, codex Sol decides conflicts, ledger reviewed every 3 days until the models agree; goal is the free model running the workflow. · operator chat
-- 2026-12-06 · Work starts 2026-12-06 for all workflows; mail is fetched from 2026-10-01 only, and mail before 2026-12-06 is context, never a task or chaser (settings `work_starts`, `mail_since`). · operator chat
+- 2026-12-06 · Mail is fetched from 2026-10-01 only (thread context). Each wake acts on mail after its last check; the first check acts on the last 14 days (settings `mail_since`, `first_check_days`). · operator chat
 - 2026-12-06 · Free-agent training off: Luna alone reads the CapeStart mail (no shadow, no judge). Replaces the shadow-period ruling above. · operator chat
 - 2026-12-06 · One table of case moves (trigger and every file/sheet it changes) is the contract for adding and moving cases. · operator chat
 - 2026-12-06 · Bbox→full segmentation workflow: boxes → lesion_prompts → full map → operator check; Accepted goes to bonescv lms/ and the spreadsheets, needs CapeStart goes to feedback_ub/. Replaces the legacy box stream. · operator chat
