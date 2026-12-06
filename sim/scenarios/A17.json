@@ -1,0 +1,826 @@
+{
+  "id": "A17",
+  "seed": {"name": "a17-inventory", "inventory": [], "initial": {}},
+  "start": "2026-12-07",
+  "end": "2026-12-10",
+  "wake_time": "09:00",
+  "settings": {
+  "branches": [
+    {
+      "id": "A17-include",
+      "seed": {
+        "name": "a17-include-inventory",
+        "inventory": [],
+        "initial": {
+          "states": {
+            "CV_00005701": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005702": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005703": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005704": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005705": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005706": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005707": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005708": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005709": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005710": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005711": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005712": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005713": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005714": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005715": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005716": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005717": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005718": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005719": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005720": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005721": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005722": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005723": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005724": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005725": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005726": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005727": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005728": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005729": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005730": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005731": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005732": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005733": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005734": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005735": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005736": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005737": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005738": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005739": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005740": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005741": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005742": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005743": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005744": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005745": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005746": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005747": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005748": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005749": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005750": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005751": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005752": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005753": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005754": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005755": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005756": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005757": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005758": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005759": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005760": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005761": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005762": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005763": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005764": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005765": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005766": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005767": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005768": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005769": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005770": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005771": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005772": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005773": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005774": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005775": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005776": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005777": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005778": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005779": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005780": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005781": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005782": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005783": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005784": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005785": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005786": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005787": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005788": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005789": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005790": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005791": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005792": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005793": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005794": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005795": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005796": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005797": {
+              "state": "final",
+              "entry": null
+            },
+            "CV_00005798": {
+              "state": "final",
+              "entry": null
+            }
+          }
+        },
+        "prefix": {
+          "name": "A17",
+          "through": "2026-12-08"
+        }
+      },
+      "start": "2026-12-09",
+      "end": "2026-12-10",
+      "wake_time": "09:00",
+      "settings": {
+        "test_audit_reference": "synthetic known-foreground companion labels",
+        "test_eligible_cases": [
+          "CV_00005901",
+          "CV_00005902",
+          "CV_00005903",
+          "CV_00005904",
+          "CV_00005905",
+          "CV_00005906",
+          "CV_00005907",
+          "CV_00005908",
+          "CV_00005909",
+          "CV_00005910",
+          "CV_00005911",
+          "CV_00005912",
+          "CV_00005913",
+          "CV_00005914",
+          "CV_00005915",
+          "CV_00005916",
+          "CV_00005917",
+          "CV_00005918",
+          "CV_00005919",
+          "CV_00005920",
+          "CV_00005921",
+          "CV_00005922",
+          "CV_00005923",
+          "CV_00005924",
+          "CV_00005925",
+          "CV_00005926",
+          "CV_00005927",
+          "CV_00005928",
+          "CV_00005929",
+          "CV_00005930",
+          "CV_00005931",
+          "CV_00005932",
+          "CV_00005933",
+          "CV_00005934",
+          "CV_00005935",
+          "CV_00005936",
+          "CV_00005937",
+          "CV_00005938",
+          "CV_00005939",
+          "CV_00005940",
+          "CV_00005941",
+          "CV_00005942",
+          "CV_00005943",
+          "CV_00005944",
+          "CV_00005945",
+          "CV_00005946",
+          "CV_00005947",
+          "CV_00005948",
+          "CV_00005949",
+          "CV_00005950",
+          "CV_00005951",
+          "CV_00005952",
+          "CV_00005953",
+          "CV_00005954",
+          "CV_00005955",
+          "CV_00005956",
+          "CV_00005957",
+          "CV_00005958",
+          "CV_00005959",
+          "CV_00005960",
+          "CV_00005961",
+          "CV_00005962",
+          "CV_00005963",
+          "CV_00005964",
+          "CV_00005965",
+          "CV_00005966",
+          "CV_00005967",
+          "CV_00005968",
+          "CV_00005969",
+          "CV_00005970",
+          "CV_00005971",
+          "CV_00005972",
+          "CV_00005973",
+          "CV_00005974",
+          "CV_00005975",
+          "CV_00005976",
+          "CV_00005977",
+          "CV_00005978",
+          "CV_00005979",
+          "CV_00005980",
+          "CV_00005981",
+          "CV_00005982",
+          "CV_00005983",
+          "CV_00005984",
+          "CV_00005985",
+          "CV_00005986",
+          "CV_00005987",
+          "CV_00005988",
+          "CV_00005989",
+          "CV_00005990",
+          "CV_00005991",
+          "CV_00005992",
+          "CV_00005993",
+          "CV_00005994",
+          "CV_00005995",
+          "CV_00005996",
+          "CV_00005997",
+          "CV_00005998",
+          "CV_00005999",
+          "CV_00006000",
+          "CV_00006001",
+          "CV_00006002",
+          "CV_00006003",
+          "CV_00006004",
+          "CV_00006005",
+          "CV_00006006",
+          "CV_00006007",
+          "CV_00006008",
+          "CV_00006009",
+          "CV_00006010"
+        ]
+      },
+      "citations": [
+        "WORKFLOW.md:5",
+        "WORKFLOW.md:31-32",
+        "WORKFLOW.md:45",
+        "WORKFLOW.md:54",
+        "WORKFLOW.md:61",
+        ".spec/BUILD_TASKS.md:50",
+        ".spec/BUILD_TASKS.md:54",
+        ".spec/BUILD_TASKS.md:65",
+        "/t/datasets/bonescv/AGENTS.md:9-11"
+      ],
+      "events": [
+        {
+          "at": "2026-12-09T08:00:00+00:00",
+          "id": "a17-include-include",
+          "actor": "UB",
+          "op": "reply",
+          "args": {
+            "item": "operator/P1",
+            "text": "include"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "date": "2026-12-09",
+          "citations": [
+            "WORKFLOW.md:5",
+            "WORKFLOW.md:31-32",
+            "WORKFLOW.md:45",
+            "WORKFLOW.md:54",
+            "WORKFLOW.md:61",
+            ".spec/BUILD_TASKS.md:50",
+            ".spec/BUILD_TASKS.md:54",
+            ".spec/BUILD_TASKS.md:65",
+            "/t/datasets/bonescv/AGENTS.md:9-11"
+          ],
+          "checks": {
+            "P1": {
+              "result": "include",
+              "evidence": "a17-include-include",
+              "eligible": 110
+            },
+            "A7": {
+              "result": true,
+              "verified_pairs": 208
+            }
+          },
+          "brief": [
+            {
+              "deliveries": 1,
+              "lines": [
+                {
+                  "fact": "check_changed",
+                  "check": "A7",
+                  "evidence": "a17-include-include"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "include"
+    }
+  ]
+},
+  "citations": ["WORKFLOW.md:5", "WORKFLOW.md:31-32", "WORKFLOW.md:45", "WORKFLOW.md:54", "WORKFLOW.md:61", ".spec/BUILD_TASKS.md:50", ".spec/BUILD_TASKS.md:54", ".spec/BUILD_TASKS.md:65", "/t/datasets/bonescv/AGENTS.md:9-11"],
+  "events": [
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005701", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005701.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005702", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005702.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005703", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005703.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005704", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005704.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005705", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005705.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005706", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005706.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005707", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005707.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005708", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005708.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005709", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005709.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005710", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005710.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005711", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005711.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005712", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005712.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005713", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005713.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005714", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005714.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005715", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005715.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005716", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005716.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005717", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005717.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005718", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005718.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005719", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005719.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005720", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005720.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005721", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005721.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005722", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005722.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005723", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005723.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005724", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005724.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005725", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005725.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005726", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005726.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005727", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005727.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005728", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005728.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005729", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005729.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005730", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005730.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005731", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005731.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005732", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005732.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005733", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005733.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005734", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005734.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005735", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005735.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005736", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005736.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005737", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005737.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005738", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005738.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005739", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005739.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005740", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005740.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005741", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005741.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005742", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005742.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005743", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005743.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005744", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005744.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005745", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005745.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005746", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005746.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005747", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005747.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005748", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005748.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005749", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005749.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005750", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005750.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005751", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005751.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005752", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005752.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005753", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005753.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005754", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005754.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005755", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005755.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005756", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005756.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005757", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005757.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005758", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005758.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005759", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005759.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005760", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005760.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005761", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005761.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005762", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005762.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005763", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005763.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005764", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005764.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005765", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005765.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005766", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005766.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005767", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005767.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005768", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005768.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005769", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005769.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005770", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005770.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005771", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005771.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005772", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005772.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005773", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005773.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005774", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005774.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005775", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005775.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005776", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005776.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005777", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005777.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005778", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005778.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005779", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005779.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005780", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005780.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005781", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005781.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005782", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005782.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005783", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005783.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005784", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005784.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005785", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005785.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005786", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005786.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005787", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005787.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005788", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005788.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005789", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005789.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005790", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005790.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005791", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005791.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005792", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005792.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005793", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005793.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005794", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005794.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005795", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005795.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005796", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005796.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005797", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005797.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005798", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005798.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-ct-00005799", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/images/bonescv_00005799.nii.gz", "fixture": "ct"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005701", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005701.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005702", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005702.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005703", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005703.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005704", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005704.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005705", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005705.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005706", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005706.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005707", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005707.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005708", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005708.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005709", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005709.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005710", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005710.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005711", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005711.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005712", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005712.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005713", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005713.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005714", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005714.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005715", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005715.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005716", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005716.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005717", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005717.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005718", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005718.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005719", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005719.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005720", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005720.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005721", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005721.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005722", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005722.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005723", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005723.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005724", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005724.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005725", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005725.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005726", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005726.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005727", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005727.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005728", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005728.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005729", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005729.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005730", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005730.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005731", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005731.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005732", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005732.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005733", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005733.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005734", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005734.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005735", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005735.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005736", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005736.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005737", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005737.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005738", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005738.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005739", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005739.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005740", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005740.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005741", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005741.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005742", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005742.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005743", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005743.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005744", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005744.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005745", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005745.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005746", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005746.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005747", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005747.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005748", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005748.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005749", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005749.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005750", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005750.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005751", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005751.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005752", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005752.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005753", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005753.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005754", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005754.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005755", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005755.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005756", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005756.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005757", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005757.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005758", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005758.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005759", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005759.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005760", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005760.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005761", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005761.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005762", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005762.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005763", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005763.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005764", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005764.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005765", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005765.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005766", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005766.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005767", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005767.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005768", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005768.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005769", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005769.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005770", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005770.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005771", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005771.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005772", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005772.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005773", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005773.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005774", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005774.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005775", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005775.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005776", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005776.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005777", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005777.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005778", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005778.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005779", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005779.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005780", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005780.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005781", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005781.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005782", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005782.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005783", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005783.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005784", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005784.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005785", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005785.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005786", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005786.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005787", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005787.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005788", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005788.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005789", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005789.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005790", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005790.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005791", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005791.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005792", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005792.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005793", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005793.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005794", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005794.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005795", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005795.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005796", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005796.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005797", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005797.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a17-label-00005798", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/lms/bonescv_00005798.nii.gz", "fixture": "label"}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a17-manifest", "actor": "Fixture", "op": "fault", "args": {"kind": "manifest", "target": "world/ds/manifest.txt", "value": ["bonescv_00005701", "bonescv_00005702", "bonescv_00005703", "bonescv_00005704", "bonescv_00005705", "bonescv_00005706", "bonescv_00005707", "bonescv_00005708", "bonescv_00005709", "bonescv_00005710", "bonescv_00005711", "bonescv_00005712", "bonescv_00005713", "bonescv_00005714", "bonescv_00005715", "bonescv_00005716", "bonescv_00005717", "bonescv_00005718", "bonescv_00005719", "bonescv_00005720", "bonescv_00005721", "bonescv_00005722", "bonescv_00005723", "bonescv_00005724", "bonescv_00005725", "bonescv_00005726", "bonescv_00005727", "bonescv_00005728", "bonescv_00005729", "bonescv_00005730", "bonescv_00005731", "bonescv_00005732", "bonescv_00005733", "bonescv_00005734", "bonescv_00005735", "bonescv_00005736", "bonescv_00005737", "bonescv_00005738", "bonescv_00005739", "bonescv_00005740", "bonescv_00005741", "bonescv_00005742", "bonescv_00005743", "bonescv_00005744", "bonescv_00005745", "bonescv_00005746", "bonescv_00005747", "bonescv_00005748", "bonescv_00005749", "bonescv_00005750", "bonescv_00005751", "bonescv_00005752", "bonescv_00005753", "bonescv_00005754", "bonescv_00005755", "bonescv_00005756", "bonescv_00005757", "bonescv_00005758", "bonescv_00005759", "bonescv_00005760", "bonescv_00005761", "bonescv_00005762", "bonescv_00005763", "bonescv_00005764", "bonescv_00005765", "bonescv_00005766", "bonescv_00005767", "bonescv_00005768", "bonescv_00005769", "bonescv_00005770", "bonescv_00005771", "bonescv_00005772", "bonescv_00005773", "bonescv_00005774", "bonescv_00005775", "bonescv_00005776", "bonescv_00005777", "bonescv_00005778", "bonescv_00005779", "bonescv_00005780", "bonescv_00005781", "bonescv_00005782", "bonescv_00005783", "bonescv_00005784", "bonescv_00005785", "bonescv_00005786", "bonescv_00005787", "bonescv_00005788", "bonescv_00005789", "bonescv_00005790", "bonescv_00005791", "bonescv_00005792", "bonescv_00005793", "bonescv_00005794", "bonescv_00005795", "bonescv_00005796", "bonescv_00005797", "bonescv_00005798", "bonescv_00005799", "CV_00005701"]}},
+    {"at": "2026-12-08T07:00:00+00:00", "id": "a17-public-pairs", "actor": "Fixture", "op": "put", "args": {"path": "world/public/pairs.json", "fixture": {"kind": "public_pairs", "cases": ["CV_00005901", "CV_00005902", "CV_00005903", "CV_00005904", "CV_00005905", "CV_00005906", "CV_00005907", "CV_00005908", "CV_00005909", "CV_00005910", "CV_00005911", "CV_00005912", "CV_00005913", "CV_00005914", "CV_00005915", "CV_00005916", "CV_00005917", "CV_00005918", "CV_00005919", "CV_00005920", "CV_00005921", "CV_00005922", "CV_00005923", "CV_00005924", "CV_00005925", "CV_00005926", "CV_00005927", "CV_00005928", "CV_00005929", "CV_00005930", "CV_00005931", "CV_00005932", "CV_00005933", "CV_00005934", "CV_00005935", "CV_00005936", "CV_00005937", "CV_00005938", "CV_00005939", "CV_00005940", "CV_00005941", "CV_00005942", "CV_00005943", "CV_00005944", "CV_00005945", "CV_00005946", "CV_00005947", "CV_00005948", "CV_00005949", "CV_00005950", "CV_00005951", "CV_00005952", "CV_00005953", "CV_00005954", "CV_00005955", "CV_00005956", "CV_00005957", "CV_00005958", "CV_00005959", "CV_00005960", "CV_00005961", "CV_00005962", "CV_00005963", "CV_00005964", "CV_00005965", "CV_00005966", "CV_00005967", "CV_00005968", "CV_00005969", "CV_00005970", "CV_00005971", "CV_00005972", "CV_00005973", "CV_00005974", "CV_00005975", "CV_00005976", "CV_00005977", "CV_00005978", "CV_00005979", "CV_00005980", "CV_00005981", "CV_00005982", "CV_00005983", "CV_00005984", "CV_00005985", "CV_00005986", "CV_00005987", "CV_00005988", "CV_00005989", "CV_00005990", "CV_00005991", "CV_00005992", "CV_00005993", "CV_00005994", "CV_00005995", "CV_00005996", "CV_00005997", "CV_00005998", "CV_00005999", "CV_00006000", "CV_00006001", "CV_00006002", "CV_00006003", "CV_00006004", "CV_00006005", "CV_00006006", "CV_00006007", "CV_00006008", "CV_00006009", "CV_00006010"], "myeloma": 72, "spine_metastases": 38}}},
+    {"at": "2026-12-09T08:00:00+00:00", "id": "a17-exclude", "actor": "UB", "op": "reply", "args": {"item": "operator/P1", "text": "exclude"}}
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": ["WORKFLOW.md:5", "WORKFLOW.md:31-32", "WORKFLOW.md:45", "WORKFLOW.md:54", "WORKFLOW.md:61", ".spec/BUILD_TASKS.md:50", ".spec/BUILD_TASKS.md:54", ".spec/BUILD_TASKS.md:65", "/t/datasets/bonescv/AGENTS.md:9-11"],
+      "states": {"CV_00005701": {"state": "final", "entry": null}, "CV_00005702": {"state": "final", "entry": null}, "CV_00005703": {"state": "final", "entry": null}, "CV_00005704": {"state": "final", "entry": null}, "CV_00005705": {"state": "final", "entry": null}, "CV_00005706": {"state": "final", "entry": null}, "CV_00005707": {"state": "final", "entry": null}, "CV_00005708": {"state": "final", "entry": null}, "CV_00005709": {"state": "final", "entry": null}, "CV_00005710": {"state": "final", "entry": null}, "CV_00005711": {"state": "final", "entry": null}, "CV_00005712": {"state": "final", "entry": null}, "CV_00005713": {"state": "final", "entry": null}, "CV_00005714": {"state": "final", "entry": null}, "CV_00005715": {"state": "final", "entry": null}, "CV_00005716": {"state": "final", "entry": null}, "CV_00005717": {"state": "final", "entry": null}, "CV_00005718": {"state": "final", "entry": null}, "CV_00005719": {"state": "final", "entry": null}, "CV_00005720": {"state": "final", "entry": null}, "CV_00005721": {"state": "final", "entry": null}, "CV_00005722": {"state": "final", "entry": null}, "CV_00005723": {"state": "final", "entry": null}, "CV_00005724": {"state": "final", "entry": null}, "CV_00005725": {"state": "final", "entry": null}, "CV_00005726": {"state": "final", "entry": null}, "CV_00005727": {"state": "final", "entry": null}, "CV_00005728": {"state": "final", "entry": null}, "CV_00005729": {"state": "final", "entry": null}, "CV_00005730": {"state": "final", "entry": null}, "CV_00005731": {"state": "final", "entry": null}, "CV_00005732": {"state": "final", "entry": null}, "CV_00005733": {"state": "final", "entry": null}, "CV_00005734": {"state": "final", "entry": null}, "CV_00005735": {"state": "final", "entry": null}, "CV_00005736": {"state": "final", "entry": null}, "CV_00005737": {"state": "final", "entry": null}, "CV_00005738": {"state": "final", "entry": null}, "CV_00005739": {"state": "final", "entry": null}, "CV_00005740": {"state": "final", "entry": null}, "CV_00005741": {"state": "final", "entry": null}, "CV_00005742": {"state": "final", "entry": null}, "CV_00005743": {"state": "final", "entry": null}, "CV_00005744": {"state": "final", "entry": null}, "CV_00005745": {"state": "final", "entry": null}, "CV_00005746": {"state": "final", "entry": null}, "CV_00005747": {"state": "final", "entry": null}, "CV_00005748": {"state": "final", "entry": null}, "CV_00005749": {"state": "final", "entry": null}, "CV_00005750": {"state": "final", "entry": null}, "CV_00005751": {"state": "final", "entry": null}, "CV_00005752": {"state": "final", "entry": null}, "CV_00005753": {"state": "final", "entry": null}, "CV_00005754": {"state": "final", "entry": null}, "CV_00005755": {"state": "final", "entry": null}, "CV_00005756": {"state": "final", "entry": null}, "CV_00005757": {"state": "final", "entry": null}, "CV_00005758": {"state": "final", "entry": null}, "CV_00005759": {"state": "final", "entry": null}, "CV_00005760": {"state": "final", "entry": null}, "CV_00005761": {"state": "final", "entry": null}, "CV_00005762": {"state": "final", "entry": null}, "CV_00005763": {"state": "final", "entry": null}, "CV_00005764": {"state": "final", "entry": null}, "CV_00005765": {"state": "final", "entry": null}, "CV_00005766": {"state": "final", "entry": null}, "CV_00005767": {"state": "final", "entry": null}, "CV_00005768": {"state": "final", "entry": null}, "CV_00005769": {"state": "final", "entry": null}, "CV_00005770": {"state": "final", "entry": null}, "CV_00005771": {"state": "final", "entry": null}, "CV_00005772": {"state": "final", "entry": null}, "CV_00005773": {"state": "final", "entry": null}, "CV_00005774": {"state": "final", "entry": null}, "CV_00005775": {"state": "final", "entry": null}, "CV_00005776": {"state": "final", "entry": null}, "CV_00005777": {"state": "final", "entry": null}, "CV_00005778": {"state": "final", "entry": null}, "CV_00005779": {"state": "final", "entry": null}, "CV_00005780": {"state": "final", "entry": null}, "CV_00005781": {"state": "final", "entry": null}, "CV_00005782": {"state": "final", "entry": null}, "CV_00005783": {"state": "final", "entry": null}, "CV_00005784": {"state": "final", "entry": null}, "CV_00005785": {"state": "final", "entry": null}, "CV_00005786": {"state": "final", "entry": null}, "CV_00005787": {"state": "final", "entry": null}, "CV_00005788": {"state": "final", "entry": null}, "CV_00005789": {"state": "final", "entry": null}, "CV_00005790": {"state": "final", "entry": null}, "CV_00005791": {"state": "final", "entry": null}, "CV_00005792": {"state": "final", "entry": null}, "CV_00005793": {"state": "final", "entry": null}, "CV_00005794": {"state": "final", "entry": null}, "CV_00005795": {"state": "final", "entry": null}, "CV_00005796": {"state": "final", "entry": null}, "CV_00005797": {"state": "final", "entry": null}, "CV_00005798": {"state": "final", "entry": null}},
+      "checks": {"A7": {"result": false, "verified_pairs": 98, "duplicate": "CV_00005701", "missing_label": "CV_00005799"}},
+      "world": {"a17-manifest.lines": 100},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "check_block", "check": "A7", "evidence": {"verified": 98, "missing_label": "CV_00005799", "duplicate": "CV_00005701"}}]}],
+      "gap": {"checks.A7.literal": {"issue": "A7 line counting includes duplicate and unpaired IDs.", "fix": "Count distinct prefix-normalised IDs with verified aligned CT/label pairs.", "evidence": ["WORKFLOW.md:31", ".spec/BUILD_TASKS.md:50", "/t/datasets/bonescv/AGENTS.md:9-11"], "literal": true, "violated": "100 manifest lines contain only 98 valid pairs."}}
+    },
+    {
+      "date": "2026-12-08",
+      "citations": ["WORKFLOW.md:5", "WORKFLOW.md:31-32", "WORKFLOW.md:45", "WORKFLOW.md:54", "WORKFLOW.md:61", ".spec/BUILD_TASKS.md:50", ".spec/BUILD_TASKS.md:54", ".spec/BUILD_TASKS.md:65", "/t/datasets/bonescv/AGENTS.md:9-11"],
+      "checks": {"P1": {"result": "blocked", "public_cases": 110}, "A7": {"result": false, "verified_pairs": 98}},
+      "world": {"a17-public-pairs.pairs": 110},
+      "gap": {"checks.P1.audit_reference": {"issue": "P1 has no audit reference or agreed eligible subset.", "fix": "Require an explicit audit reference and eligibility decision before counting public pairs.", "evidence": ["WORKFLOW.md:32", "WORKFLOW.md:54", ".spec/BUILD_TASKS.md:54"]}}
+    },
+    {
+      "date": "2026-12-09",
+      "citations": ["WORKFLOW.md:5", "WORKFLOW.md:31-32", "WORKFLOW.md:45", "WORKFLOW.md:54", "WORKFLOW.md:61", ".spec/BUILD_TASKS.md:50", ".spec/BUILD_TASKS.md:54", ".spec/BUILD_TASKS.md:65", "/t/datasets/bonescv/AGENTS.md:9-11"],
+      "checks": {"P1": {"result": "exclude", "evidence": "a17-exclude"}, "A7": {"result": false, "verified_pairs": 98}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "check_changed", "check": "P1", "evidence": "a17-exclude"}]}]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "A3",
+  "seed": {"name": "a3-inventory", "inventory": [{"case_id": "CV_00002300", "mode": "shared", "batch": "batch3", "owner": "blank", "date": "2026-12-03", "rows": [2]}, {"case_id": "CV_00002301", "mode": "shared", "batch": "batch3", "owner": "absent", "date": "2026-12-03", "rows": []}], "initial": {"states": {"CV_00002300": {"state": "with_capestart", "entry": "2026-12-03"}, "CV_00002301": {"state": "with_capestart", "entry": "2026-12-03"}}}},
+  "start": "2026-12-07",
+  "end": "2026-12-09",
+  "wake_time": "09:00",
+  "settings": {},
+  "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:26-27", ".spec/SPREADSHEETS.md:34-35", "WORKFLOW.md:25", "WORKFLOW.md:44"],
+  "events": [
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a3-1207-return-00002300-v1", "actor": "Finney", "op": "put", "args": {"path": "world/shared/bones/segmentations/CV_00002300/CV_00002300.seg.nrrd", "fixture": "v1"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a3-1207-return-00002301-v1", "actor": "Finney", "op": "put", "args": {"path": "world/shared/bones/segmentations/CV_00002301/CV_00002301.seg.nrrd", "fixture": "v1"}},
+    {"at": "2026-12-08T08:00:00+00:00", "id": "a3-assign", "actor": "UB", "op": "edit", "args": {"case_id": "CV_00002300", "column": "annotated", "value": "CS"}}
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:26-27", ".spec/SPREADSHEETS.md:34-35", "WORKFLOW.md:25", "WORKFLOW.md:44"],
+      "states": {"CV_00002300": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00002301": {"state": "rad_review", "entry": "2026-12-07"}},
+      "raised": [{"case": "CV_00002300", "row": 2, "column": "annotated", "value": "", "rule": "CapeStart return requires CS"}],
+      "brief": [{"deliveries": 1, "lines": [{"fact": "sheet_violation", "case": "CV_00002300", "row": 2, "column": "annotated", "value": "", "rule": "CapeStart return requires CS"}]}],
+      "gap": {"raised.row_missing": {"issue": "An absent row has no cell or row number.", "fix": "Report case ID and canonical return path as row missing.", "evidence": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:35", "WORKFLOW.md:44"], "proposed": {"case": "CV_00002301", "row": null, "column": "path", "value": null, "rule": "row missing"}}, "brief.case_transition": {"issue": "Change-only rule leaves case-only brief lines unspecified.", "fix": "Agree which case transitions require a delivered line.", "evidence": ["WORKFLOW.md:17", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43"]}}
+    },
+    {
+      "date": "2026-12-08",
+      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:26-27", ".spec/SPREADSHEETS.md:34-35", "WORKFLOW.md:25", "WORKFLOW.md:44"],
+      "raised": [],
+      "brief": [{"deliveries": 1, "lines": [{"fact": "sheet_violation_cleared", "case": "CV_00002300", "evidence": "a3-assign"}]}],
+      "world": {"a3-assign.row": 2, "a3-assign.value": "CS"}
+    }
+  ]
+}

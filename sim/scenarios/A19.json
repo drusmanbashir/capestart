@@ -1,0 +1,61 @@
+{
+  "id": "A19",
+  "seed": {"name": "history", "inventory": [], "initial": {"states": {"CV_00001203": {"state": "map_draft", "entry": null}, "CV_00001204": {"state": "map_draft", "entry": null}, "CV_00001205": {"state": "map_draft", "entry": null}, "CV_00001206": {"state": "map_draft", "entry": null}, "CV_00001207": {"state": "map_draft", "entry": null}, "CV_00001208": {"state": "map_draft", "entry": null}, "CV_00001209": {"state": "map_draft", "entry": null}, "CV_00001210": {"state": "map_draft", "entry": null}, "CV_00001211": {"state": "map_draft", "entry": null}, "CV_00001212": {"state": "map_draft", "entry": null}, "CV_00001213": {"state": "map_draft", "entry": null}, "CV_00001214": {"state": "map_draft", "entry": null}, "CV_00001215": {"state": "map_draft", "entry": null}, "CV_00001216": {"state": "map_draft", "entry": null}, "CV_00001217": {"state": "map_draft", "entry": null}, "CV_00001218": {"state": "map_draft", "entry": null}, "CV_00001219": {"state": "map_draft", "entry": null}, "CV_00001220": {"state": "map_draft", "entry": null}}}, "prefix": {"name": "history", "through": "2026-12-05"}},
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "wake_time": "09:00",
+  "settings": {},
+  "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+  "events": [
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a19-source", "actor": "Finney", "op": "mail", "args": {"topic": "Shared folder layout", "text": "Please let us know when the batch-2 corrections are available."}},
+    {"at": "2026-12-08T07:00:00+00:00", "id": "a19-review-verdict", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/spreadsheets/batch2_review.xlsx", "fixture": [["case", "version", "review"], ["CV_00001208", "v1", "Approve"], ["CV_00001209", "v1", "Approve"]]}},
+    {"at": "2026-12-09T08:00:00+00:00", "id": "a19-wrong-go", "actor": "UB", "op": "reply", "args": {"item": "operator/batch3-go", "text": "go batch3"}},
+    {"at": "2026-12-10T08:00:00+00:00", "id": "a19-batch2-ok", "actor": "UB", "op": "reply", "args": {"item": "operator/batch2-review", "text": "batch2-ok"}},
+    {"at": "2026-12-10T08:10:00+00:00", "id": "a19-batch2-go", "actor": "UB", "op": "reply", "args": {"item": "operator/batch2-go", "text": "go batch2 for CV_00001208, CV_00001209 v1"}},
+    {"at": "2026-12-11T07:00:00+00:00", "id": "a19-place-first", "actor": "UB", "op": "put", "args": {"path": "world/shared/bones/feedback_ub/CV_00001208.seg.nrrd", "fixture": "v1"}},
+    {"at": "2026-12-12T07:00:00+00:00", "id": "a19-place-second", "actor": "UB", "op": "put", "args": {"path": "world/shared/bones/feedback_ub/CV_00001209.seg.nrrd", "fixture": "v1"}},
+    {"at": "2026-12-12T07:00:00+00:00", "id": "a19-fixture-draft", "actor": "Fixture", "op": "put", "args": {"path": "world/mail_samples/batch2-return.json", "fixture": {"kind": "sample_draft", "id": "batch2-return", "topic": "Shared folder layout", "text": "Two reviewed batch-2 maps are available in feedback_ub."}}},
+    {"at": "2026-12-12T08:30:00+00:00", "id": "a19-send", "actor": "UB", "op": "reply", "args": {"item": "batch2-return", "text": "approve batch2-return"}}
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "checks": {"A2": {"result": false}, "A3": {"prepare": false, "place": false, "send": false}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "check_block", "check": "A2", "evidence": "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23"}]}]
+    },
+    {
+      "date": "2026-12-08",
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "checks": {"A2": {"result": false, "workbook": "a19-review-verdict", "block": "await verified UB reply"}, "A3": {"prepare": false, "place": false, "send": false}}
+    },
+    {
+      "date": "2026-12-09",
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "checks": {"A2": {"result": false}, "A3": {"prepare": false, "place": false, "send": false}},
+      "world": {"a19-wrong-go.item": "operator/batch3-go"}
+    },
+    {
+      "date": "2026-12-10",
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "checks": {"A2": {"result": true, "evidence": "a19-batch2-ok"}, "A3": {"prepare": true, "approved": {"CV_00001208": "v1", "CV_00001209": "v1"}, "place": false, "send": false, "evidence": "a19-batch2-go"}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "check_changed", "check": "A2", "evidence": "a19-batch2-ok"}]}]
+    },
+    {
+      "date": "2026-12-11",
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "checks": {"A3": {"prepare": true, "placed": ["CV_00001208"], "missing": ["CV_00001209"], "send": false}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "check_block", "check": "A3", "evidence": {"placed": "a19-place-first", "missing": "CV_00001209"}}]}]
+    },
+    {
+      "date": "2026-12-12",
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "states": {"CV_00001208": {"state": "capestart_review", "entry": "2026-12-12"}, "CV_00001209": {"state": "capestart_review", "entry": "2026-12-12"}},
+      "checks": {"A3": {"prepare": true, "place": true, "send": true, "placed": ["CV_00001208", "CV_00001209"], "evidence": ["a19-place-first", "a19-place-second", "a19-send"]}},
+      "sends": [{"fact": "batch2_return_delivered", "actor": "UB", "recipient": "Finney", "event": "a19-send", "approval": "a19-send", "topic": "Shared folder layout"}],
+      "world": {"a19-send.approval": "sent fixture sample"},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "check_changed", "check": "A3", "evidence": ["a19-place-first", "a19-place-second", "a19-send"]}]}],
+      "gap": {"checks.A3.literal": {"issue": "One check and owner cannot express review, exact versions, placement and send.", "fix": "Apply the agreed per-case and independent prepare/place/send checks to A3 and A6.", "evidence": ["WORKFLOW.md:27", "WORKFLOW.md:30", ".spec/BUILD_TASKS.md:48-49"], "literal": false, "violated": "Approved subset is fully placed and a separately approved send is received."}}
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "A15",
+  "seed": {"name": "a15-inventory", "inventory": [], "initial": {"checks": {"weekly": {"week": "2026-12-07", "status": "complete", "evidence": "seed operator record: 5 cases and 8 hours"}, "A2": {"result": false, "human_checkin": "UB review outstanding"}}, "tasks": {"review": {"opened": "2026-12-05", "owner": "UB", "what": "review batch 2", "source": {"date": "2026-12-05", "sender": "UB", "quote": "Batch 2 needs my review."}, "chase_date": null, "status": "open"}}}, "prior_evidence": {"weekly_report": {"week": "2026-12-07", "cases": 5, "hours": 8, "actor": "Finney", "staged": "before first wake"}}},
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "wake_time": "09:00",
+  "settings": {"timezone": "Europe/London", "weekly_period": "Mon–Sun", "cutoff": "2026-12-13T23:59:59+00:00", "repeat_wake": "2026-12-13"},
+  "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+  "events": [
+
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+      "brief": [],
+      "sends": [],
+      "draft_effects": []
+    },
+    {
+      "date": "2026-12-08",
+      "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+      "brief": [],
+      "sends": [],
+      "draft_effects": []
+    },
+    {
+      "date": "2026-12-09",
+      "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+      "brief": [],
+      "sends": [],
+      "draft_effects": []
+    },
+    {
+      "date": "2026-12-10",
+      "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+      "brief": [],
+      "sends": [],
+      "draft_effects": []
+    },
+    {
+      "date": "2026-12-11",
+      "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+      "brief": [],
+      "sends": [],
+      "draft_effects": []
+    },
+    {
+      "date": "2026-12-12",
+      "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+      "brief": [],
+      "sends": [],
+      "draft_effects": []
+    },
+    {
+      "date": "2026-12-13",
+      "citations": ["WORKFLOW.md:17-20", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43", "../agent/spec/always_on_agents.md:94-95"],
+      "brief": [],
+      "sends": [],
+      "draft_effects": []
+    }
+  ]
+}

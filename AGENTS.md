@@ -91,6 +91,7 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 - `run/case_states.py`: case-state scan → ledger.
 - `run/file_case.py`: file an accepted case into DS.
 - `run/email_draft.py` + `emails/`: CapeStart email templates → Gmail draft, never sent.
+- `run/sim_capestart.py`: replay synthetic cases with `run all --mail local` or check the simulator with `selfcheck`.
 
 
 # Active project

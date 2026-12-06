@@ -1,0 +1,26 @@
+{
+  "id": "A1",
+  "seed": {"name": "a1-inventory", "inventory": [{"case_id": "CV_00002100", "mode": "shared", "batch": "batch3", "owner": "CS", "date": "2026-12-03", "rows": [2]}, {"case_id": "CV_00002101", "mode": "shared", "batch": "batch3", "owner": "CS", "date": "2026-12-03", "rows": [3]}, {"case_id": "CV_00002102", "mode": "shared", "batch": "batch3", "owner": "CS", "date": "2026-12-03", "rows": [4]}, {"case_id": "CV_00002103", "mode": "shared", "batch": "batch3", "owner": "CS", "date": "2026-12-03", "rows": [5]}, {"case_id": "CV_00002104", "mode": "shared", "batch": "batch3", "owner": "CS", "date": "2026-12-03", "rows": [6]}], "initial": {"states": {"CV_00002100": {"state": "with_capestart", "entry": null}, "CV_00002101": {"state": "with_capestart", "entry": null}, "CV_00002102": {"state": "with_capestart", "entry": null}, "CV_00002103": {"state": "with_capestart", "entry": null}, "CV_00002104": {"state": "with_capestart", "entry": null}}, "checks": {}}},
+  "start": "2026-12-07",
+  "end": "2026-12-08",
+  "wake_time": "09:00",
+  "settings": {},
+  "citations": ["WORKFLOW.md:14", "WORKFLOW.md:18", "WORKFLOW.md:28", "WORKFLOW.md:42-44", ".spec/BUILD_TASKS.md:27", ".spec/BUILD_TASKS.md:101-102"],
+  "events": [
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a1-1207-return-00002100-v1", "actor": "Finney", "op": "put", "args": {"path": "world/shared/bones/segmentations/CV_00002100/CV_00002100.seg.nrrd", "fixture": "v1"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a1-1207-return-00002101-v1", "actor": "Finney", "op": "put", "args": {"path": "world/shared/bones/segmentations/CV_00002101/CV_00002101.seg.nrrd", "fixture": "v1"}},
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a1-1207-return-00002102-v1", "actor": "Finney", "op": "put", "args": {"path": "world/shared/bones/segmentations/CV_00002102/CV_00002102.seg.nrrd", "fixture": "v1"}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a1-request", "actor": "UB", "op": "mail", "args": {"topic": "First five", "text": "Return five full maps and report hands-on times per case including corrections."}},
+    {"at": "2026-12-07T08:30:00+00:00", "id": "a1-claim", "actor": "Finney", "op": "mail", "args": {"topic": "First five", "text": "Five full maps have been returned."}}
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": ["WORKFLOW.md:14", "WORKFLOW.md:18", "WORKFLOW.md:28", "WORKFLOW.md:42-44", ".spec/BUILD_TASKS.md:27", ".spec/BUILD_TASKS.md:101-102"],
+      "states": {"CV_00002100": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00002101": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00002102": {"state": "rad_review", "entry": "2026-12-07"}},
+      "checks": {"A4": {"result": false, "actual_paths": 3}},
+      "tasks": {"deliver-maps": {"opened": "2026-12-07", "owner": "CS", "what": "deliver five distinct maps", "source": {"event": "a1-request", "date": "2026-12-07", "sender": "UB", "quote": "Return five full maps and report hands-on times per case including corrections."}, "chase_date": null, "status": "open"}, "time-report": {"opened": "2026-12-07", "owner": "CS", "what": "report hands-on time per case including corrections", "source": {"event": "a1-request", "date": "2026-12-07", "sender": "UB", "quote": "Return five full maps and report hands-on times per case including corrections."}, "chase_date": null, "status": "open"}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "delivery_contradicted", "task": "deliver-maps", "missing": ["CV_00002103", "CV_00002104"], "evidence": {"event": "a1-claim", "date": "2026-12-07", "sender": "Finney", "quote": "Five full maps have been returned."}}, {"fact": "task_opened", "task": "time-report", "evidence": {"event": "a1-request", "date": "2026-12-07", "sender": "UB", "quote": "Return five full maps and report hands-on times per case including corrections."}}]}]
+    }
+  ]
+}

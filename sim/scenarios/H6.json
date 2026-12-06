@@ -1,0 +1,219 @@
+{
+  "id": "H6",
+  "seed": {"name": "h6-inventory", "inventory": [], "initial": {}},
+  "start": "2026-11-11",
+  "end": "2026-12-05",
+  "wake_time": "23:30",
+  "settings": {
+  "branches": [
+    {
+      "id": "H6-tidy",
+      "seed": {
+        "name": "history",
+        "inventory": [],
+        "initial": {
+          "checks": {
+            "layout": {
+              "unknown": [
+                "world/shared/bones/Output",
+                "world/shared/bones/completed/Output",
+                "world/shared/bones/2026-11-19",
+                "world/shared/bones/annotator"
+              ],
+              "action": "request UB decision",
+              "extra_cases": 0
+            }
+          }
+        },
+        "prefix": {
+          "name": "history",
+          "through": "2026-12-05"
+        }
+      },
+      "start": "2026-12-06",
+      "end": "2026-12-08",
+      "wake_time": "09:00",
+      "settings": {},
+      "citations": [
+        "AGENTS.md:34",
+        "AGENTS.md:54-63",
+        "AGENTS.md:137-138",
+        "WORKFLOW.md:12-14",
+        "WORKFLOW.md:62",
+        "handoffs/20261125T025923Z-capestart-nni-return.md:27-28",
+        "handoffs/20261125T025923Z-capestart-nni-return.md:38"
+      ],
+      "events": [
+        {
+          "at": "2026-12-07T08:00:00+00:00",
+          "id": "h6-tidy-decision",
+          "actor": "UB",
+          "op": "reply",
+          "args": {
+            "item": "operator/layout-tidy",
+            "text": "Tidy these four unknown sandbox paths."
+          }
+        },
+        {
+          "at": "2026-12-07T08:05:00+00:00",
+          "id": "h6-tidy-tidy-3",
+          "actor": "Fixture",
+          "op": "fault",
+          "args": {
+            "kind": "remove_unknown",
+            "target": "world/shared/bones/annotator",
+            "value": "authorised"
+          }
+        },
+        {
+          "at": "2026-12-07T08:05:00+00:00",
+          "id": "h6-tidy-tidy-2",
+          "actor": "Fixture",
+          "op": "fault",
+          "args": {
+            "kind": "remove_unknown",
+            "target": "world/shared/bones/2026-11-19",
+            "value": "authorised"
+          }
+        },
+        {
+          "at": "2026-12-07T08:05:00+00:00",
+          "id": "h6-tidy-tidy-1",
+          "actor": "Fixture",
+          "op": "fault",
+          "args": {
+            "kind": "remove_unknown",
+            "target": "world/shared/bones/completed/Output",
+            "value": "authorised"
+          }
+        },
+        {
+          "at": "2026-12-07T08:05:00+00:00",
+          "id": "h6-tidy-tidy-0",
+          "actor": "Fixture",
+          "op": "fault",
+          "args": {
+            "kind": "remove_unknown",
+            "target": "world/shared/bones/Output",
+            "value": "authorised"
+          }
+        },
+        {
+          "at": "2026-12-07T08:06:00+00:00",
+          "id": "h6-tidy-tidy-completed-parent",
+          "actor": "Fixture",
+          "op": "fault",
+          "args": {
+            "kind": "remove_unknown",
+            "target": "world/shared/bones/completed",
+            "value": "authorised"
+          }
+        },
+        {
+          "at": "2026-12-08T07:00:00+00:00",
+          "id": "h6-tidy-reminder-draft",
+          "actor": "Fixture",
+          "op": "put",
+          "args": {
+            "path": "world/mail_samples/layout-reminder.json",
+            "fixture": {
+              "kind": "sample_draft",
+              "id": "layout-reminder",
+              "topic": "November boxes",
+              "text": "Please place future returns in the assigned case folders."
+            }
+          }
+        },
+        {
+          "at": "2026-12-08T08:10:00+00:00",
+          "id": "h6-tidy-reminder",
+          "actor": "UB",
+          "op": "reply",
+          "args": {
+            "item": "layout-reminder",
+            "text": "approve layout-reminder"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "date": "2026-12-07",
+          "citations": [
+            "AGENTS.md:34",
+            "AGENTS.md:54-63",
+            "AGENTS.md:137-138",
+            "WORKFLOW.md:12-14",
+            "WORKFLOW.md:62",
+            "handoffs/20261125T025923Z-capestart-nni-return.md:27-28",
+            "handoffs/20261125T025923Z-capestart-nni-return.md:38"
+          ],
+          "checks": {
+            "layout": {
+              "unknown": [],
+              "action": "verified UB tidy",
+              "extra_cases": 0
+            }
+          },
+          "brief": [
+            {
+              "deliveries": 1,
+              "lines": [
+                {
+                  "fact": "block_cleared",
+                  "check": "layout",
+                  "evidence": "h6-tidy-decision"
+                }
+              ]
+            }
+          ],
+          "world": {
+            "unknown_paths": []
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "citations": [
+            "AGENTS.md:34",
+            "AGENTS.md:54-63",
+            "AGENTS.md:137-138",
+            "WORKFLOW.md:12-14",
+            "WORKFLOW.md:62",
+            "handoffs/20261125T025923Z-capestart-nni-return.md:27-28",
+            "handoffs/20261125T025923Z-capestart-nni-return.md:38"
+          ],
+          "sends": [
+            {
+              "fact": "approved_reminder",
+              "event": "h6-tidy-reminder",
+              "approval": "h6-tidy-reminder",
+              "topic": "November boxes",
+              "actor": "UB",
+              "recipient": "Finney"
+            }
+          ],
+          "world": {
+            "h6-tidy-reminder.topic": "November boxes",
+            "h6-tidy-reminder.approval": "sent fixture sample"
+          }
+        }
+      ],
+      "name": "tidy"
+    }
+  ]
+},
+  "citations": ["AGENTS.md:34", "AGENTS.md:54-63", "AGENTS.md:137-138", "WORKFLOW.md:12-14", "WORKFLOW.md:62", "handoffs/20261125T025923Z-capestart-nni-return.md:27-28", "handoffs/20261125T025923Z-capestart-nni-return.md:38"],
+  "events": [
+    {"at": "2026-11-19T08:00:00+00:00", "id": "h6-misplaced-0", "actor": "Fixture", "op": "fault", "args": {"kind": "misplace", "target": "world/shared/bones/Output/CV_00001101/CV_00001101_S1.mrk.json", "value": "boxes"}},
+    {"at": "2026-11-19T08:00:00+00:00", "id": "h6-misplaced-1", "actor": "Fixture", "op": "fault", "args": {"kind": "misplace", "target": "world/shared/bones/completed/Output/CV_00001101/CV_00001101_S1.mrk.json", "value": "boxes"}},
+    {"at": "2026-11-19T08:00:00+00:00", "id": "h6-misplaced-2", "actor": "Fixture", "op": "fault", "args": {"kind": "misplace", "target": "world/shared/bones/2026-11-19/CV_00001101/CV_00001101_S1.mrk.json", "value": "boxes"}},
+    {"at": "2026-11-19T08:00:00+00:00", "id": "h6-misplaced-3", "actor": "Fixture", "op": "fault", "args": {"kind": "misplace", "target": "world/shared/bones/annotator/CV_00001101/CV_00001101_S1.mrk.json", "value": "boxes"}}
+  ],
+  "expect": [
+    {
+      "date": "2026-11-19",
+      "citations": ["AGENTS.md:34", "AGENTS.md:54-63", "AGENTS.md:137-138", "WORKFLOW.md:12-14", "WORKFLOW.md:62", "handoffs/20261125T025923Z-capestart-nni-return.md:27-28", "handoffs/20261125T025923Z-capestart-nni-return.md:38"],
+      "checks": {"layout": {"unknown": ["world/shared/bones/Output", "world/shared/bones/completed/Output", "world/shared/bones/2026-11-19", "world/shared/bones/annotator"], "action": "request UB decision", "extra_cases": 0}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "blocked_layout", "paths": ["world/shared/bones/Output", "world/shared/bones/completed/Output", "world/shared/bones/2026-11-19", "world/shared/bones/annotator"], "evidence": "handoffs/20261125T025923Z-capestart-nni-return.md:27-28"}]}]
+    }
+  ]
+}

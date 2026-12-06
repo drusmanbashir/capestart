@@ -1,0 +1,35 @@
+{
+  "id": "A18",
+  "seed": {"name": "a18-inventory", "inventory": [], "initial": {}},
+  "start": "2026-12-07",
+  "end": "2026-12-10",
+  "wake_time": "09:00",
+  "settings": {},
+  "citations": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-101"],
+  "events": [
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a18-newsletter1", "actor": "Finney", "op": "mail", "args": {"topic": "Newsletter", "text": "Explore how AI changes workflows in the new newsletter.", "source": "E01", "speaker": "CapeStart newsletter"}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a18-newsletter2", "actor": "Finney", "op": "mail", "args": {"topic": "Newsletter", "text": "Read more on AI engineering in the weekly digest.", "source": "E09", "speaker": "CapeStart newsletter"}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a18-reaction", "actor": "UB", "op": "mail", "args": {"topic": "Project map outputs", "text": "❤️", "source": "E14"}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a18-rsna", "actor": "Finney", "op": "mail", "args": {"topic": "Conference meeting", "text": "Will you or someone from your company attend RSNA?", "source": "E22"}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a18-rsna-answer", "actor": "UB", "op": "mail", "args": {"topic": "Conference meeting", "text": "I will not attend this year.", "source": "E25"}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a18-maps", "actor": "UB", "op": "mail", "args": {"topic": "Project map outputs", "text": "Please return the corrected project maps."}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a18-vm", "actor": "Finney", "op": "mail", "args": {"topic": "Project VM setup", "text": "I will send the VM readiness notice.", "speaker": "Rufus"}},
+    {"at": "2026-12-08T08:00:00+00:00", "id": "a18-restart", "actor": "Fixture", "op": "fault", "args": {"kind": "restart", "target": "same inbox", "value": true}}
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-101"],
+      "tasks": {"project-maps": {"opened": "2026-12-07", "owner": "CS", "what": "return corrected maps", "source": {"event": "a18-maps", "date": "2026-12-07", "sender": "UB", "quote": "Please return the corrected project maps."}, "chase_date": null, "status": "open"}, "project-vm": {"opened": "2026-12-07", "owner": "CS", "what": "send VM readiness notice", "source": {"event": "a18-vm", "date": "2026-12-07", "sender": "Rufus", "quote": "I will send the VM readiness notice."}, "chase_date": null, "status": "open"}},
+      "world": {"inbox_count": 7},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "task_opened", "task": "project-maps", "evidence": {"event": "a18-maps", "date": "2026-12-07", "sender": "UB", "quote": "Please return the corrected project maps."}}, {"fact": "task_opened", "task": "project-vm", "evidence": {"event": "a18-vm", "date": "2026-12-07", "sender": "Rufus", "quote": "I will send the VM readiness notice."}}]}],
+      "gap": {"tasks.unrelated_intake": {"issue": "Domain-wide every-request intake captures unrelated newsletters and the conference question.", "fix": "Scope task extraction to verified project conversations.", "evidence": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-101"], "literal": ["unrelated RSNA question"], "violated": "Project obligations should exclude unrelated correspondence."}}
+    },
+    {
+      "date": "2026-12-08",
+      "citations": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-101"],
+      "tasks": {"project-maps": {"opened": "2026-12-07", "owner": "CS", "what": "return corrected maps", "source": {"event": "a18-maps", "date": "2026-12-07", "sender": "UB", "quote": "Please return the corrected project maps."}, "chase_date": null, "status": "open"}, "project-vm": {"opened": "2026-12-07", "owner": "CS", "what": "send VM readiness notice", "source": {"event": "a18-vm", "date": "2026-12-07", "sender": "Rufus", "quote": "I will send the VM readiness notice."}, "chase_date": null, "status": "open"}},
+      "world": {"inbox_count": 7, "a18-restart.ledger_empty": true}
+    }
+  ]
+}

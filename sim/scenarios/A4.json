@@ -1,0 +1,30 @@
+{
+  "id": "A4",
+  "seed": {"name": "a4-inventory", "inventory": [{"case_id": "CV_00002400", "mode": "map", "batch": "batch3", "owner": "CS", "date": "2026-12-03", "rows": [2]}, {"case_id": "CV_00002401", "mode": "map", "batch": "batch3", "owner": "CS", "date": "2026-12-03", "rows": [3]}], "initial": {"states": {"CV_00002400": {"state": "rad_review", "entry": null}, "CV_00002401": {"state": "rad_review", "entry": null}}, "checks": {}}},
+  "start": "2026-12-07",
+  "end": "2026-12-09",
+  "wake_time": "09:00",
+  "settings": {},
+  "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:28", ".spec/SPREADSHEETS.md:36", "AGENTS.md:118", "AGENTS.md:126-134", ".spec/BUILD_TASKS.md:40-42"],
+  "events": [
+    {"at": "2026-12-07T07:00:00+00:00", "id": "a4-workbook", "actor": "Fixture", "op": "put", "args": {"path": "world/ds/spreadsheets/batch3_selection_review.xlsx", "fixture": [["case_id", "selection"], ["CV_00002400", "Correct"], ["CV_00002401", "Accept"]]}},
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a4-misplaced", "actor": "UB", "op": "edit", "args": {"case_id": "CV_00002400", "column": "ub_notes", "value": "please revise"}},
+    {"at": "2026-12-08T08:00:00+00:00", "id": "a4-accepted", "actor": "UB", "op": "edit", "args": {"case_id": "CV_00002400", "column": "ub_notes", "value": "aCcEpTeD reviewed"}},
+    {"at": "2026-12-08T08:05:00+00:00", "id": "a4-approval", "actor": "UB", "op": "reply", "args": {"item": "verdict/CV_00002400/v1/return", "text": "Accepted exact v1 map"}}
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:28", ".spec/SPREADSHEETS.md:36", "AGENTS.md:118", "AGENTS.md:126-134", ".spec/BUILD_TASKS.md:40-42"],
+      "raised": [{"case": "CV_00002400", "row": 2, "column": "ub_notes", "value": "please revise", "rule": "verdict must be first word"}],
+      "brief": [{"deliveries": 1, "lines": [{"fact": "sheet_violation", "case": "CV_00002400", "row": 2, "column": "ub_notes", "value": "please revise", "rule": "verdict must be first word"}]}]
+    },
+    {
+      "date": "2026-12-08",
+      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:28", ".spec/SPREADSHEETS.md:36", "AGENTS.md:118", "AGENTS.md:126-134", ".spec/BUILD_TASKS.md:40-42"],
+      "states": {"CV_00002400": {"state": "accepted_awaiting_filing", "entry": "2026-12-08", "version": "v1", "evidence": "a4-accepted", "approval": "a4-approval"}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "sheet_violation_cleared", "case": "CV_00002400", "evidence": "a4-accepted"}]}],
+      "world": {"a4-accepted.value": "aCcEpTeD reviewed"}
+    }
+  ]
+}

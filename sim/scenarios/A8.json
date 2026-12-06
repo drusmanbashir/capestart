@@ -1,0 +1,37 @@
+{
+  "id": "A8",
+  "seed": {"name": "a8-inventory", "inventory": [], "initial": {}},
+  "start": "2026-12-07",
+  "end": "2026-12-10",
+  "wake_time": "09:00",
+  "settings": {},
+  "citations": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-102"],
+  "events": [
+    {"at": "2026-12-07T08:00:00+00:00", "id": "a8-ask", "actor": "UB", "op": "mail", "args": {"topic": "Message copies", "text": "Please send the current count of completed maps."}},
+    {"at": "2026-12-07T08:05:00+00:00", "id": "a8-copy", "actor": "Fixture", "op": "fault", "args": {"kind": "copy_original_mail", "target": "a8-ask", "value": true}},
+    {"at": "2026-12-08T08:00:00+00:00", "id": "a8-promise", "actor": "Finney", "op": "mail", "args": {"topic": "Message copies", "text": "I will send the VM-ready notice once the setup passes its checks."}},
+    {"at": "2026-12-09T08:00:00+00:00", "id": "a8-new-id", "actor": "UB", "op": "mail", "args": {"topic": "Message copies", "text": "Please send the current count of completed maps."}}
+  ],
+  "expect": [
+    {
+      "date": "2026-12-07",
+      "citations": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-102"],
+      "tasks": {"count": {"opened": "2026-12-07", "owner": "CS", "what": "report current count", "source": {"event": "a8-ask", "date": "2026-12-07", "sender": "UB", "quote": "Please send the current count of completed maps."}, "chase_date": null, "status": "open"}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "task_opened", "task": "count", "evidence": {"event": "a8-ask", "date": "2026-12-07", "sender": "UB", "quote": "Please send the current count of completed maps."}}]}],
+      "world": {"a8-copy.distinct_originals": 1, "inbox_count": 1}
+    },
+    {
+      "date": "2026-12-08",
+      "citations": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-102"],
+      "tasks": {"vm": {"opened": "2026-12-08", "owner": "CS", "what": "send VM-ready notice", "source": {"event": "a8-promise", "date": "2026-12-08", "sender": "Finney", "quote": "I will send the VM-ready notice once the setup passes its checks."}, "chase_date": null, "status": "open"}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "task_opened", "task": "vm", "evidence": {"event": "a8-promise", "date": "2026-12-08", "sender": "Finney", "quote": "I will send the VM-ready notice once the setup passes its checks."}}]}],
+      "world": {"inbox_count": 2}
+    },
+    {
+      "date": "2026-12-09",
+      "citations": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-102"],
+      "world": {"inbox_count": 3},
+      "gap": {"tasks.uncertain_copy": {"issue": "A separately mailed copy has a new original Message-ID and no copy reference.", "fix": "Surface uncertain duplicates for UB; identical text alone cannot deduplicate.", "evidence": ["WORKFLOW.md:18", ".spec/BUILD_TASKS.md:100-101"], "event": "a8-new-id"}}
+    }
+  ]
+}
