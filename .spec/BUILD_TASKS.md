@@ -104,6 +104,23 @@ Rules: `/home/ub/code/capestart/WORKFLOW.md` § Rules (email record, chasers, we
 | T9.5 | Weekly update not yet requested from CapeStart; a one-off request creates no weekly check | none in the threads | one email asking for a weekly update, sent on operator approval; each subsequent week check for cases done and hours; one CS task per missed week; chase only overdue CS obligations | open |
 | T9.6 | Repeated wakes can draft the same chaser; a reply arriving between draft and approval can make it obsolete; batch `go` and approval to send a particular email are separate decisions | /home/ub/code/capestart/WORKFLOW.md:13,19; /home/ub/code/agent/spec/always_on_agents.md:106 | keep one private pending draft per chase; recheck the thread before sending; bind approval to the exact draft and recipients; send from the approved account in the operator session and record the sent message; a mail-read failure suspends chasing | open |
 
+## T10 Gaps found by the simulator
+
+Source: `/home/ub/code/capestart/run/sim_capestart.py run all --mail local` (scenarios in `/home/ub/code/capestart/sim/scenarios/`). Gaps already carried by another row are not repeated: A2 → T2.2, A16 → T5.2/T4.4, A17 → T4.3/T4.8, H4/A19 → T4.1, H5/A9/A10 chase and weekly dates → T9.4, A13 → T4.9.
+
+| ID | Issue | Evidence | Proposed fix | Status |
+|---|---|---|---|---|
+| T10.1 | "Brief only on change" does not say which case transitions get a line | `/home/ub/code/capestart/WORKFLOW.md:17`; scenarios H1, H4, H5, A3, A5, A6, A13, A14, A16 | every state change gets a line: new state, case IDs, evidence path; counts when more than five cases share a change | open |
+| T10.2 | A pause ("stop after 20 cases") has no release condition; feedback could read as permission to resume | scenario H2; email of 2026-11-17 | a pause is a UB-owned task bound to its batch; only an explicit UB release closes it | open |
+| T10.3 | An attached setup plan cannot show what CapeStart actually configured | scenario H3; `/home/ub/code/capestart/.spec/BUILD_TASKS.md` T9.3 | track proposal, setup summary and working handover as three separate CS tasks | open |
+| T10.4 | A return with no sheet row has no row number to cite | scenario A3; `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet | raise case ID, return path and "row missing"; the file still sets the state | open |
+| T10.5 | A corrected return that is byte-identical to the reviewed file looks stale | scenario A5 | compare sha256 with the last reviewed map; an identical file needs a UB reply naming the case before it re-enters `rad_review` | open |
+| T10.6 | A new return after the case is filed has no state | scenario A6; `/home/ub/code/capestart/WORKFLOW.md` § Case states | `final` stays; the late file is raised to UB once | open |
+| T10.7 | One sheet read cannot tell a deleted row from a failed read | scenario A7 | keep the last good row keys; raise a row missing on two consecutive good reads; a failed read blocks sheet-derived changes for that wake | open |
+| T10.8 | A resent copy carries a new Message-ID and becomes a second task | scenario A8 | same sender, same thread, same body within 7 days → one task, listed as a possible duplicate in the brief | open |
+| T10.9 | Reading every `@capestart.com` mail turns newsletters and invitations into tasks | scenario A18; RSNA and newsletter emails of 2026-10/11 | tasks only from threads in which the operator has written about the bone dataset; other CapeStart mail is ignored | open |
+| T10.10 | A blank `date_added` cannot date itself | scenario A20; `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet | take the date from the batch workbook in `/t/datasets/bonescv/spreadsheets/`; if none, report "share date unknown" separately from violations | open |
+
 ## T8 Shared runner (plan M1–M3)
 
 | ID | Issue | Evidence | Proposed fix | Status |
