@@ -35,3 +35,6 @@ The sheet in OF (bones: tab `cases` of `/s/insync/capestart/bones/bone_mets_mode
 - One row per case. Rows are never deleted; an accepted case keeps its row with `Accepted`.
 - A new verdict replaces the first word; history is kept by the scan, not in the cell.
 - No new, renamed or merged columns without the operator.
+
+
+
