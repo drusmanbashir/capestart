@@ -1,12 +1,8 @@
 # capestart — bone lesion dataset via CapeStart
-agent: wf-capestart
 
 ## Goal
 Finalise at least 100 bone-metastasis CTs in `/t/datasets/bonescv/images/` and `/t/datasets/bonescv/lms/` and list them in `/t/datasets/bonescv/manifest.txt`. Only finalised `/t/datasets/bonescv` cases count. `/t/datasets/bonespublic` never counts.
 Serves: Barts test-set screening goal (April/May 2027).
-
-## Deadline
-No deadlines set. Due dates, when set, go in `/home/ub/code/agent/agent/workflows/settings.yaml` under `milestones` (id: date).
 
 ## Rules (operator)
 - Follow the layout and review cycle in `/home/ub/code/capestart/AGENTS.md`. The shared folder contains `/s/insync/capestart/bones/images/`, `/s/insync/capestart/bones/segmentations/{case_id}/`, `/s/insync/capestart/bones/feedback_ub/` and the sheet. Tutorials are at `/s/insync/capestart/tutorials`. `/s/insync/capestart` and the shared sheet are read-only for the agent.
@@ -14,15 +10,14 @@ No deadlines set. Due dates, when set, go in `/home/ub/code/agent/agent/workflow
 - Only the runner's folder/sheet scan or an operator reply can set a case state.
 - Acceptance requires a segmentation map. Record `Accepted` or `Revise` in `ub_notes`.
 - CapeStart returns full segmentations (`<case>.seg.nrrd`) only. Boxes exist only in legacy batches 1–2.
-- Brief only on change. Stay silent otherwise, except the pending-work reminder.
-- Pending-work reminder: every 3 days, the brief lists the operator's pending work (cases in `rad_review`, `map_draft` and `with_operator`, and open UB tasks), each with how long it has waited.
-- Email record: each wake reads the CapeStart threads in drusmanbashir@gmail.com (mail to or from `@capestart.com`), read-only. Every request or commitment in them becomes a task in `/s/agent_rw/always_on/wf-capestart/tasks.jsonl` (opened, owner CS or UB, what, source message date and sender, chase date, status). A task is marked done only when a later email or a file in the shared folder settles it, and the brief quotes that evidence.
+- Email record: each wake reads the CapeStart threads in drusmanbashir@gmail.com (mail to or from `@capestart.com`, from 2026-10-01 on), read-only. Every request or commitment in them becomes a task in `/s/agent_rw/always_on/wf-capestart/tasks.json`. A task is marked done only when a later email or a file in the shared folder settles it, and the ledger records that evidence.
 - Chasers: when a CapeStart task passes its chase date unanswered, the agent drafts a chaser in the same thread. Every email goes out only after the operator approves it, and only from drusmanbashir@gmail.com, never gorlani123@gmail.com.
 - CapeStart sends a weekly progress update (cases done, hours) every Friday, the first on 2026-12-11. A missing update is a CapeStart task to chase.
 - Chase dates: 2 working days after a due date passes; 5 working days after an undated promise; for a promise tied to an event ("after the first five cases"), 2 working days after the scan observes the event. Weekends do not count. A Friday deadline ends at midnight London time.
 - A map that changes after `Accepted` returns to `rad_review` until accepted again.
 - Tutorials: made by the tutorials workflow (`/home/ub/code/agent/agent/workflows/tutorials/WORKFLOW.md`), which CapeStart uses for its annotator tutorials, for now bone annotation in Slicer. Drafts go in `/s/screencasts/drafts/<tutorial>/`; a final goes only to the folder the operator names for it; naming `/s/insync/capestart/tutorials` is the operator's approval to write there.
-- Brief: weekdays at the 10:00 wake, Telegram. Anything due on a weekend (reminder, chaser draft) goes in Monday's brief.
+- Cases marked `UB` are finished by the operator. Shared-sheet values follow `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet for everyone.
+- The 80 CTs shared 2026-11-13 are the rest of the CapeStart batch. Whether CapeStart continues is decided on cost after 30-50 more returned cases.
 
 ## Milestones
 | id | milestone | owner | depends | due | check |
@@ -36,9 +31,6 @@ No deadlines set. Due dates, when set, go in `/home/ub/code/agent/agent/workflow
 | A8 | Bone annotation in Slicer tutorial: draft from the operator's screencasts, final placed | ai drafts, human records and approves | – | | `/s/screencasts/drafts/bone_annotation_slicer/` holds the draft and reply:final <folder> |
 | A9 | Bbox→full segmentation: every `box_only` case converted and checked | ai converts, human checks | A1 | | `/s/agent_rw/always_on/wf-capestart/cases.tsv` has no case in `box_only` or `map_draft` |
 | A7 | 100 cases finalised | human | A5 | | `test $(wc -l < /t/datasets/bonescv/manifest.txt) -ge 100` |
-
-## Lanes
-A: A2 → A3 · B: A4 (independent). A5 is the only recurring human-time lane.
 
 ## Case states
 Main stream (all new cases; CapeStart returns full segmentations):
@@ -74,22 +66,4 @@ SRC = `/t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls` (source s
 Rows are never deleted from SRC or the shared sheet. A case is counted only once it is in `DS/manifest.txt` with its label in `DS/lms/`.
 
 ## Open questions
-
-## Decisions
-- 2026-12-05 · Count only finalised `/t/datasets/bonescv` cases. `/t/datasets/bonespublic` never counts. · operator chat
-- 2026-12-05 · Shared-folder layout reconciled to `/home/ub/code/capestart/AGENTS.md`. Finney asked to keep to it. · operator chat
-- 2026-12-05 · Operator review required for all CapeStart sends. · operator chat
-- 2026-12-05 · Cases marked `UB` are finished by the operator. Shared-sheet values follow `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet for everyone. · operator chat
-- 2026-12-06 · Pending operator work is reminded every 3 days; A5 limit = 3 days in `rad_review`. · operator chat
-- 2026-12-06 · Next batch proposed below 10 cases with CapeStart; P1 dropped; weekly update Fridays from 2026-12-11; chasers after 2 working days (dated) or 5 (undated); brief weekdays 07:30 Telegram; unattended daily runs capped at 300k tokens. · operator chat
-- 2026-12-06 · Harness bench dropped. Shadow period to 2027-01-07: codex Luna live, a free local model shadows each wake, codex Sol decides conflicts, ledger reviewed every 3 days until the models agree; goal is the free model running the workflow. · operator chat
-- 2026-12-06 · Mail is fetched from 2026-10-01 only (thread context). Each wake acts on mail after its last check; the first check acts on the last 14 days (settings `mail_since`, `first_check_days`). · operator chat
-- 2026-12-06 · Free-agent training off: Luna alone reads the CapeStart mail (no shadow, no judge). Replaces the shadow-period ruling above. · operator chat
-- 2026-12-06 · One table of case moves (trigger and every file/sheet it changes) is the contract for adding and moving cases. · operator chat
-- 2026-12-06 · Bbox→full segmentation workflow: boxes → lesion_prompts → full map → operator check; Accepted goes to bonescv lms/ and the spreadsheets, needs CapeStart goes to feedback_ub/. Replaces the legacy box stream. · operator chat
-- 2026-12-06 · Workflow helps create and organise tutorials (now bone annotation in Slicer): drafts in /s/screencasts/drafts/, finals in the folder the operator chooses. · operator chat
-- 2026-12-06 · All agents wake daily at 10:00 and sleep when there is no new work; the brief goes out at that wake (replaces 07:30). · operator chat
-- 2026-12-05 · The 80 CTs shared 2026-11-13 are the rest of the CapeStart batch. Whether CapeStart continues is decided on cost after 30–50 more returned cases. · operator chat
-
-<!-- status:begin (runner-written) -->
-<!-- status:end -->
+None.
