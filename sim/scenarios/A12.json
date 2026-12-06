@@ -15,9 +15,12 @@
   "expect": [
     {
       "date": "2026-12-07",
-      "citations": ["WORKFLOW.md:14", "WORKFLOW.md:18-19", ".spec/BUILD_TASKS.md:101"],
+      "citations": ["WORKFLOW.md:14", "WORKFLOW.md:18-19", ".spec/BUILD_TASKS.md:101", "WORKFLOW.md:18"],
       "tasks": {"overlap": {"opened": "2026-12-07", "owner": "UB", "what": "answer whether overlapping lesions need separate boxes", "source": {"event": "a12-question", "date": "2026-12-07", "sender": "Finney", "quote": "If two lesions are close and their boxes overlap, should we annotate them separately or together?", "index": "E17"}, "chase_date": null, "status": "open"}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "task_opened", "task": "overlap", "evidence": {"event": "a12-question", "date": "2026-12-07", "sender": "Finney", "quote": "If two lesions are close and their boxes overlap, should we annotate them separately or together?", "index": "E17"}}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "task_opened", "task": "overlap", "evidence": {"event": "a12-question", "date": "2026-12-07", "sender": "Finney", "quote": "If two lesions are close and their boxes overlap, should we annotate them separately or together?", "index": "E17"}},
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer whether overlapping lesions need separate boxes", "opened": "2026-12-07", "waiting_days": 0}
+      ]}]
     },
     {
       "date": "2026-12-09",

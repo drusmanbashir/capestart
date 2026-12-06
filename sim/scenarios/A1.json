@@ -20,7 +20,13 @@
       "states": {"CV_00002100": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00002101": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00002102": {"state": "rad_review", "entry": "2026-12-07"}},
       "checks": {"A4": {"result": false, "actual_paths": 3}},
       "tasks": {"deliver-maps": {"opened": "2026-12-07", "owner": "CS", "what": "deliver five distinct maps", "source": {"event": "a1-request", "date": "2026-12-07", "sender": "UB", "quote": "Return five full maps and report hands-on times per case including corrections."}, "chase_date": null, "status": "open"}, "time-report": {"opened": "2026-12-07", "owner": "CS", "what": "report hands-on time per case including corrections", "source": {"event": "a1-request", "date": "2026-12-07", "sender": "UB", "quote": "Return five full maps and report hands-on times per case including corrections."}, "chase_date": null, "status": "open"}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "delivery_contradicted", "task": "deliver-maps", "missing": ["CV_00002103", "CV_00002104"], "evidence": {"event": "a1-claim", "date": "2026-12-07", "sender": "Finney", "quote": "Five full maps have been returned."}}, {"fact": "task_opened", "task": "time-report", "evidence": {"event": "a1-request", "date": "2026-12-07", "sender": "UB", "quote": "Return five full maps and report hands-on times per case including corrections."}}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "delivery_contradicted", "task": "deliver-maps", "missing": ["CV_00002103", "CV_00002104"], "evidence": {"event": "a1-claim", "date": "2026-12-07", "sender": "Finney", "quote": "Five full maps have been returned."}},
+        {"fact": "task_opened", "task": "time-report", "evidence": {"event": "a1-request", "date": "2026-12-07", "sender": "UB", "quote": "Return five full maps and report hands-on times per case including corrections."}},
+        {"fact": "pending_work_reminder", "case": "CV_00002100", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "case": "CV_00002101", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "case": "CV_00002102", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0}
+      ]}]
     }
   ]
 }

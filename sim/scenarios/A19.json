@@ -1,6 +1,6 @@
 {
   "id": "A19",
-  "seed": {"name": "history", "inventory": [], "initial": {"states": {"CV_00001203": {"state": "map_draft", "entry": null}, "CV_00001204": {"state": "map_draft", "entry": null}, "CV_00001205": {"state": "map_draft", "entry": null}, "CV_00001206": {"state": "map_draft", "entry": null}, "CV_00001207": {"state": "map_draft", "entry": null}, "CV_00001208": {"state": "map_draft", "entry": null}, "CV_00001209": {"state": "map_draft", "entry": null}, "CV_00001210": {"state": "map_draft", "entry": null}, "CV_00001211": {"state": "map_draft", "entry": null}, "CV_00001212": {"state": "map_draft", "entry": null}, "CV_00001213": {"state": "map_draft", "entry": null}, "CV_00001214": {"state": "map_draft", "entry": null}, "CV_00001215": {"state": "map_draft", "entry": null}, "CV_00001216": {"state": "map_draft", "entry": null}, "CV_00001217": {"state": "map_draft", "entry": null}, "CV_00001218": {"state": "map_draft", "entry": null}, "CV_00001219": {"state": "map_draft", "entry": null}, "CV_00001220": {"state": "map_draft", "entry": null}}}, "prefix": {"name": "history", "through": "2026-12-05"}},
+  "seed": {"name": "history", "inventory": [], "initial": {"states": {"CV_00001203": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001204": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001205": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001206": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001207": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001208": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001209": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001210": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001211": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001212": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001213": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001214": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001215": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001216": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001217": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001218": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001219": {"state": "map_draft", "entry": "2026-12-05"}, "CV_00001220": {"state": "map_draft", "entry": "2026-12-05"}}}, "prefix": {"name": "history", "through": "2026-12-05"}},
   "start": "2026-12-07",
   "end": "2026-12-13",
   "wake_time": "09:00",
@@ -20,9 +20,37 @@
   "expect": [
     {
       "date": "2026-12-07",
-      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107", "WORKFLOW.md:18"],
       "checks": {"A2": {"result": false}, "A3": {"prepare": false, "place": false, "send": false}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "check_block", "check": "A2", "evidence": "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23"}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "check_block", "check": "A2", "evidence": "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23"},
+        {"fact": "pending_work_reminder", "case": "CV_00001203", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001204", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001205", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001206", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001207", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001208", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001209", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001210", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001211", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001212", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001213", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001214", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001215", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001216", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001217", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001218", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001219", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001220", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001235", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001236", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001237", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "case": "CV_00001238", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 2},
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 18},
+        {"fact": "pending_work_reminder", "task": "revised-cost", "what": "approve the revised Ohio estimate", "opened": "2026-12-02", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "task": "start-date", "what": "confirm annotation start date", "opened": "2026-12-02", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 18}
+      ]}]
     },
     {
       "date": "2026-12-08",
@@ -37,9 +65,37 @@
     },
     {
       "date": "2026-12-10",
-      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107"],
+      "citations": ["WORKFLOW.md:12-14", "WORKFLOW.md:26-27", "WORKFLOW.md:30", "/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/REVIEW.md:20-23", ".spec/BUILD_TASKS.md:48-49", "../agent/spec/always_on_plan.md:86-87", "../agent/spec/always_on_agents.md:106-107", "WORKFLOW.md:18"],
       "checks": {"A2": {"result": true, "evidence": "a19-batch2-ok"}, "A3": {"prepare": true, "approved": {"CV_00001208": "v1", "CV_00001209": "v1"}, "place": false, "send": false, "evidence": "a19-batch2-go"}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "check_changed", "check": "A2", "evidence": "a19-batch2-ok"}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "check_changed", "check": "A2", "evidence": "a19-batch2-ok"},
+        {"fact": "pending_work_reminder", "case": "CV_00001203", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001204", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001205", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001206", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001207", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001208", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001209", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001210", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001211", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001212", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001213", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001214", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001215", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001216", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001217", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001218", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001219", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001220", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001235", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001236", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001237", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "case": "CV_00001238", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 5},
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 21},
+        {"fact": "pending_work_reminder", "task": "revised-cost", "what": "approve the revised Ohio estimate", "opened": "2026-12-02", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "task": "start-date", "what": "confirm annotation start date", "opened": "2026-12-02", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 21}
+      ]}]
     },
     {
       "date": "2026-12-11",
@@ -56,6 +112,36 @@
       "world": {"a19-send.approval": "sent fixture sample"},
       "brief": [{"deliveries": 1, "lines": [{"fact": "check_changed", "check": "A3", "evidence": ["a19-place-first", "a19-place-second", "a19-send"]}]}],
       "gap": {"checks.A3.literal": {"issue": "One check and owner cannot express review, exact versions, placement and send.", "fix": "Apply the agreed per-case and independent prepare/place/send checks to A3 and A6.", "evidence": ["WORKFLOW.md:27", "WORKFLOW.md:30", ".spec/BUILD_TASKS.md:48-49"], "literal": false, "violated": "Approved subset is fully placed and a separately approved send is received."}}
+    },
+    {
+      "date": "2026-12-13",
+      "citations": ["WORKFLOW.md:18"],
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "pending_work_reminder", "case": "CV_00001203", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001204", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001205", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001206", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001207", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001210", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001211", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001212", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001213", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001214", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001215", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001216", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001217", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001218", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001219", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001220", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001235", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001236", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001237", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "case": "CV_00001238", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 8},
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 24},
+        {"fact": "pending_work_reminder", "task": "revised-cost", "what": "approve the revised Ohio estimate", "opened": "2026-12-02", "waiting_days": 11},
+        {"fact": "pending_work_reminder", "task": "start-date", "what": "confirm annotation start date", "opened": "2026-12-02", "waiting_days": 11},
+        {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 24}
+      ]}]
     }
   ]
 }

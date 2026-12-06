@@ -57,11 +57,15 @@
     },
     {
       "date": "2026-11-11",
-      "citations": ["WORKFLOW.md:14-19", "WORKFLOW.md:48-51", "AGENTS.md:128"],
+      "citations": ["WORKFLOW.md:14-19", "WORKFLOW.md:48-51", "AGENTS.md:128", "WORKFLOW.md:18"],
       "states": {"CV_00001101": {"state": "boxes_returned", "entry": "2026-11-11"}, "CV_00001102": {"state": "boxes_returned", "entry": "2026-11-11"}, "CV_00001103": {"state": "boxes_returned", "entry": "2026-11-11"}, "CV_00001104": {"state": "boxes_returned", "entry": "2026-11-11"}, "CV_00001105": {"state": "boxes_returned", "entry": "2026-11-11"}, "CV_00001106": {"state": "boxes_returned", "entry": "2026-11-11"}},
       "tasks": {"pilot-estimate": {"opened": "2026-11-03", "owner": "CS", "what": "provide pilot estimate", "source": {"event": "e06", "date": "2026-11-03", "sender": "Finney", "quote": "We will prepare an estimate based on the time and effort required. Could you confirm the total number of cases in this batch?", "index": "E06"}, "chase_date": null, "status": "done", "settlement": {"event": "e08", "date": "2026-11-11", "sender": "Finney", "quote": "The team completed the six sample cases and uploaded the outputs. Please review and share feedback. Total 6 cases: $325.", "index": "E08"}}, "pilot-review": {"opened": "2026-11-11", "owner": "UB", "what": "review six pilot boxes", "source": {"event": "e08", "date": "2026-11-11", "sender": "Finney", "quote": "The team completed the six sample cases and uploaded the outputs. Please review and share feedback. Total 6 cases: $325.", "index": "E08"}, "chase_date": null, "status": "open"}},
       "checks": {"pilot-box-count": {"boxes": 6, "accepted": 0}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "task_settled", "task": "pilot-estimate", "evidence": {"event": "e08", "date": "2026-11-11", "sender": "Finney", "quote": "The team completed the six sample cases and uploaded the outputs. Please review and share feedback. Total 6 cases: $325.", "index": "E08"}}, {"fact": "task_opened", "task": "pilot-review", "evidence": {"event": "e08", "date": "2026-11-11", "sender": "Finney", "quote": "The team completed the six sample cases and uploaded the outputs. Please review and share feedback. Total 6 cases: $325.", "index": "E08"}}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "task_settled", "task": "pilot-estimate", "evidence": {"event": "e08", "date": "2026-11-11", "sender": "Finney", "quote": "The team completed the six sample cases and uploaded the outputs. Please review and share feedback. Total 6 cases: $325.", "index": "E08"}},
+        {"fact": "task_opened", "task": "pilot-review", "evidence": {"event": "e08", "date": "2026-11-11", "sender": "Finney", "quote": "The team completed the six sample cases and uploaded the outputs. Please review and share feedback. Total 6 cases: $325.", "index": "E08"}},
+        {"fact": "pending_work_reminder", "task": "pilot-review", "what": "review six pilot boxes", "opened": "2026-11-11", "waiting_days": 0}
+      ]}]
     }
   ]
 }

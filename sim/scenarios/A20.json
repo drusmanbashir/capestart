@@ -17,10 +17,17 @@
   "expect": [
     {
       "date": "2026-12-07",
-      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:26-28", ".spec/SPREADSHEETS.md:32", ".spec/SPREADSHEETS.md:35-37", ".spec/BUILD_TASKS.md:20", ".spec/BUILD_TASKS.md:66"],
+      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:26-28", ".spec/SPREADSHEETS.md:32", ".spec/SPREADSHEETS.md:35-37", ".spec/BUILD_TASKS.md:20", ".spec/BUILD_TASKS.md:66", "WORKFLOW.md:18"],
       "states": {"CV_00004000": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00004001": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00004002": {"state": "rad_review", "entry": "2026-12-07"}},
       "raised": [{"case": "CV_00004000", "row": 2, "column": "path", "value": "images/CV_00004000.nii.gz", "rule": "path must be unique"}, {"case": "CV_00004000", "row": 5, "column": "path", "value": "images/CV_00004000.nii.gz", "rule": "path must be unique"}, {"case": "CV_00004001", "row": 3, "column": "date_added", "value": "", "rule": "required for cases shared from 2026-12-03"}],
-      "brief": [{"deliveries": 1, "lines": [{"fact": "sheet_violation", "case": "CV_00004000", "row": 2, "column": "path", "value": "images/CV_00004000.nii.gz", "rule": "path must be unique"}, {"fact": "sheet_violation", "case": "CV_00004000", "row": 5, "column": "path", "value": "images/CV_00004000.nii.gz", "rule": "path must be unique"}, {"fact": "sheet_violation", "case": "CV_00004001", "row": 3, "column": "date_added", "value": "", "rule": "required for cases shared from 2026-12-03"}]}],
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "sheet_violation", "case": "CV_00004000", "row": 2, "column": "path", "value": "images/CV_00004000.nii.gz", "rule": "path must be unique"},
+        {"fact": "sheet_violation", "case": "CV_00004000", "row": 5, "column": "path", "value": "images/CV_00004000.nii.gz", "rule": "path must be unique"},
+        {"fact": "sheet_violation", "case": "CV_00004001", "row": 3, "column": "date_added", "value": "", "rule": "required for cases shared from 2026-12-03"},
+        {"fact": "pending_work_reminder", "case": "CV_00004000", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "case": "CV_00004001", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "case": "CV_00004002", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0}
+      ]}],
       "world": {"a20-blank-dec3.value": "", "a20-duplicate.duplicate_row": 5, "a20-shuffle.header": ["capestart_notes", "report_morphology", "report_burden", "report_evidence", "date_added", "path", "annotated", "ub_notes"]},
       "gap": {"raised.unknown_share_date": {"issue": "Blank date without surviving share evidence cannot establish the cutoff.", "fix": "Report unknown share date separately from a verified date violation.", "evidence": [".spec/SPREADSHEETS.md:32", ".spec/BUILD_TASKS.md:20"]}}
     }

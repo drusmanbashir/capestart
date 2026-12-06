@@ -34,7 +34,13 @@
       "date": "2026-11-23",
       "citations": ["WORKFLOW.md:14", "WORKFLOW.md:18", ".spec/BUILD_TASKS.md:101-102", "handoffs/20261125T025923Z-capestart-nni-return.md:32"],
       "tasks": {"access": {"opened": "2026-11-23", "owner": "CS", "what": "confirm nnInteractive access", "source": {"event": "e19", "date": "2026-11-23", "sender": "UB", "quote": "I am moving from boxes to nnInteractive. Do your annotators have access to nnInteractive?", "index": "E19"}, "chase_date": null, "status": "open"}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "task_opened", "task": "access", "evidence": {"event": "e19", "date": "2026-11-23", "sender": "UB", "quote": "I am moving from boxes to nnInteractive. Do your annotators have access to nnInteractive?", "index": "E19"}}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "task_opened", "task": "access", "evidence": {"event": "e19", "date": "2026-11-23", "sender": "UB", "quote": "I am moving from boxes to nnInteractive. Do your annotators have access to nnInteractive?", "index": "E19"}},
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 4},
+        {"fact": "pending_work_reminder", "task": "pilot-feedback", "what": "send pilot feedback report", "opened": "2026-11-13", "waiting_days": 10},
+        {"fact": "pending_work_reminder", "task": "pilot-review", "what": "review six pilot boxes", "opened": "2026-11-11", "waiting_days": 12},
+        {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 4}
+      ]}]
     },
     {
       "date": "2026-11-24",
@@ -46,7 +52,13 @@
       "date": "2026-11-26",
       "citations": ["WORKFLOW.md:14", "WORKFLOW.md:18", ".spec/BUILD_TASKS.md:101-102", "handoffs/20261125T025923Z-capestart-nni-return.md:32"],
       "tasks": {"setup-plan": {"opened": "2026-11-26", "owner": "CS", "what": "provide two-option proposed setup draft", "source": {"event": "e28", "date": "2026-11-26", "sender": "UB", "quote": "Can you send a draft of the setup explaining what the two servers are for?", "index": "E28"}, "chase_date": null, "status": "open"}, "setup-proceed": {"opened": "2026-11-26", "owner": "UB", "what": "decide when to proceed with Option B setup", "source": {"event": "e27", "date": "2026-11-26", "sender": "Finney", "quote": "IT is ready to configure both setup options. When would you like us to proceed with setting up Option B?", "index": "E27"}, "chase_date": null, "status": "open"}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "task_opened", "task": "setup-plan", "evidence": {"event": "e28", "date": "2026-11-26", "sender": "UB", "quote": "Can you send a draft of the setup explaining what the two servers are for?", "index": "E28"}}, {"fact": "task_opened", "task": "setup-proceed", "evidence": {"event": "e27", "date": "2026-11-26", "sender": "Finney", "quote": "IT is ready to configure both setup options. When would you like us to proceed with setting up Option B?", "index": "E27"}}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "task_opened", "task": "setup-plan", "evidence": {"event": "e28", "date": "2026-11-26", "sender": "UB", "quote": "Can you send a draft of the setup explaining what the two servers are for?", "index": "E28"}},
+        {"fact": "task_opened", "task": "setup-proceed", "evidence": {"event": "e27", "date": "2026-11-26", "sender": "Finney", "quote": "IT is ready to configure both setup options. When would you like us to proceed with setting up Option B?", "index": "E27"}},
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 7},
+        {"fact": "pending_work_reminder", "task": "setup-proceed", "what": "decide when to proceed with Option B setup", "opened": "2026-11-26", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 7}
+      ]}]
     },
     {
       "date": "2026-11-27",
@@ -54,6 +66,14 @@
       "tasks": {"setup-plan": {"opened": "2026-11-26", "owner": "CS", "what": "provide two-option proposed setup draft", "source": {"event": "e28", "date": "2026-11-26", "sender": "UB", "quote": "Can you send a draft of the setup explaining what the two servers are for?", "index": "E28"}, "chase_date": null, "status": "done", "settlement": {"event": "e31", "date": "2026-11-27", "sender": "Rufus", "quote": "The proposed plan of action was attached for review.", "index": "E31"}}, "setup-proceed": {"opened": "2026-11-26", "owner": "UB", "what": "decide when to proceed with Option B setup", "source": {"event": "e27", "date": "2026-11-26", "sender": "Finney", "quote": "IT is ready to configure both setup options. When would you like us to proceed with setting up Option B?", "index": "E27"}, "chase_date": null, "status": "done", "settlement": {"event": "e32", "date": "2026-11-27", "sender": "UB", "quote": "Use Option B with one shared server. It must start on demand and stop when idle. The handover needs evidence that start and stop work.", "index": "E32"}}, "handover-conditions": {"opened": "2026-11-27", "owner": "CS", "what": "demonstrate on-demand start and automatic stop at handover", "source": {"event": "e32", "date": "2026-11-27", "sender": "UB", "quote": "Use Option B with one shared server. It must start on demand and stop when idle. The handover needs evidence that start and stop work.", "index": "E32"}, "chase_date": null, "status": "open"}},
       "brief": [{"deliveries": 1, "lines": [{"fact": "task_settled", "task": "setup-plan", "evidence": {"event": "e31", "date": "2026-11-27", "sender": "Rufus", "quote": "The proposed plan of action was attached for review.", "index": "E31"}}, {"fact": "task_settled", "task": "setup-proceed", "evidence": {"event": "e32", "date": "2026-11-27", "sender": "UB", "quote": "Use Option B with one shared server. It must start on demand and stop when idle. The handover needs evidence that start and stop work.", "index": "E32"}}, {"fact": "task_opened", "task": "handover-conditions", "evidence": {"event": "e32", "date": "2026-11-27", "sender": "UB", "quote": "Use Option B with one shared server. It must start on demand and stop when idle. The handover needs evidence that start and stop work.", "index": "E32"}}]}],
       "gap": {"tasks.setup-summary.settlement": {"issue": "A proposed plan attachment cannot establish what was actually configured before starting.", "fix": "Distinguish the proposed plan, actual setup summary and verified handover.", "evidence": [".spec/BUILD_TASKS.md:101-102", "handoffs/20261125T025923Z-capestart-nni-return.md:32"]}}
+    },
+    {
+      "date": "2026-11-29",
+      "citations": ["WORKFLOW.md:18"],
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 10},
+        {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 10}
+      ]}]
     },
     {
       "date": "2026-11-30",
@@ -65,7 +85,17 @@
       "date": "2026-12-02",
       "citations": ["WORKFLOW.md:14", "WORKFLOW.md:18", ".spec/BUILD_TASKS.md:101-102", "handoffs/20261125T025923Z-capestart-nni-return.md:32"],
       "tasks": {"revised-estimate": {"opened": "2026-11-30", "owner": "CS", "what": "provide revised plan and estimate", "source": {"event": "e33", "date": "2026-11-30", "sender": "Finney", "quote": "Please review the requirements and prepare an updated technical plan and cost estimate.", "index": "E33"}, "chase_date": null, "status": "done", "settlement": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}}, "ct-ready": {"opened": "2026-12-02", "owner": "UB", "what": "confirm CT readiness", "source": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}, "chase_date": null, "status": "open"}, "start-date": {"opened": "2026-12-02", "owner": "UB", "what": "confirm annotation start date", "source": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}, "chase_date": null, "status": "open"}, "revised-cost": {"opened": "2026-12-02", "owner": "UB", "what": "approve the revised Ohio estimate", "source": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}, "chase_date": null, "status": "open"}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "task_settled", "task": "revised-estimate", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}}, {"fact": "task_opened", "task": "ct-ready", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}}, {"fact": "task_opened", "task": "start-date", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}}, {"fact": "task_opened", "task": "revised-cost", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}}]}]
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "task_settled", "task": "revised-estimate", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}},
+        {"fact": "task_opened", "task": "ct-ready", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}},
+        {"fact": "task_opened", "task": "start-date", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}},
+        {"fact": "task_opened", "task": "revised-cost", "evidence": {"event": "e40", "date": "2026-12-02", "sender": "Finney", "quote": "Are the cases ready? What is the expected start date? Please review and approve the revised Ohio cost estimate.", "index": "E40"}},
+        {"fact": "pending_work_reminder", "task": "ct-ready", "what": "confirm CT readiness", "opened": "2026-12-02", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 13},
+        {"fact": "pending_work_reminder", "task": "revised-cost", "what": "approve the revised Ohio estimate", "opened": "2026-12-02", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "task": "start-date", "what": "confirm annotation start date", "opened": "2026-12-02", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 13}
+      ]}]
     },
     {
       "date": "2026-12-03",

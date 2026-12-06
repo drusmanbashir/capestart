@@ -4,8 +4,8 @@
   "start": "2026-12-07",
   "end": "2026-12-12",
   "wake_time": "09:00",
-  "settings": {"test_N_days": 2, "test_K_active": 2},
-  "citations": ["WORKFLOW.md:25", "WORKFLOW.md:29-30", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
+  "settings": {"test_K_active": 2},
+  "citations": ["WORKFLOW.md:25", "WORKFLOW.md:28-33", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
   "events": [
     {"at": "2026-12-07T06:00:00+00:00", "id": "a16-share-00003604", "actor": "UB", "op": "share", "args": {"case_id": "CV_00003604", "batch": "batch3", "version": "CS"}},
     {"at": "2026-12-07T07:00:00+00:00", "id": "a16-1207-return-00003604-v1", "actor": "Finney", "op": "put", "args": {"path": "world/shared/bones/segmentations/CV_00003604/CV_00003604.seg.nrrd", "fixture": "v1"}},
@@ -24,32 +24,48 @@
   "expect": [
     {
       "date": "2026-12-07",
-      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:29-30", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
+      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:28-33", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39", "WORKFLOW.md:18"],
       "states": {"CV_00003600": {"state": "candidate", "entry": null}, "CV_00003605": {"state": "candidate", "entry": null}, "CV_00003603": {"state": "final", "entry": null}, "CV_00003604": {"state": "rad_review", "entry": "2026-12-07"}},
-      "checks": {"A1": {"required": 4, "excluded": ["CV_00003601", "CV_00003602"]}, "A5": {"days": 0, "limit": 2, "result": true}, "A6": {"active": 1, "threshold": 2, "eligible": ["CV_00003600", "CV_00003605"]}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "check_changed", "check": "A6", "evidence": "active 1 below test K=2"}]}],
-      "gap": {"checks.A1.literal": {"issue": "A1 does not enumerate candidate and proposal-only cases.", "fix": "Include eligible candidate and outstanding proposal populations.", "evidence": ["WORKFLOW.md:25", ".spec/BUILD_TASKS.md:64"]}, "checks.A5.N": {"issue": "Review age limit N is unset.", "fix": "Agree N days in radiologist review.", "evidence": ["WORKFLOW.md:29", "WORKFLOW.md:55", ".spec/BUILD_TASKS.md:51"]}, "checks.A6.K": {"issue": "Active-count threshold K is unset.", "fix": "Agree K and retain the existing below-K comparison.", "evidence": ["WORKFLOW.md:30", "WORKFLOW.md:57", ".spec/BUILD_TASKS.md:51"]}}
+      "checks": {"A1": {"required": 4, "excluded": ["CV_00003601", "CV_00003602"]}, "A5": {"days": 0, "limit": 3, "result": true}, "A6": {"active": 1, "threshold": 2, "eligible": ["CV_00003600", "CV_00003605"]}},
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "check_changed", "check": "A6", "evidence": "active 1 below test K=2"},
+        {"fact": "pending_work_reminder", "case": "CV_00003604", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0}
+      ]}],
+      "gap": {"checks.A1.literal": {"issue": "A1 does not enumerate candidate and proposal-only cases.", "fix": "Include eligible candidate and outstanding proposal populations.", "evidence": ["WORKFLOW.md:25", ".spec/BUILD_TASKS.md:64"]}, "checks.A6.K": {"issue": "Active-count threshold K is unset.", "fix": "Agree K and retain the existing below-K comparison.", "evidence": ["WORKFLOW.md:30", "WORKFLOW.md:57", ".spec/BUILD_TASKS.md:51"]}}
     },
     {
       "date": "2026-12-08",
-      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:29-30", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
+      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:28-33", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
       "states": {"CV_00003600": {"state": "proposed", "entry": "2026-12-08", "evidence": "world/proposal/bones/2026-12-08"}},
-      "checks": {"A5": {"days": 1, "limit": 2, "result": true}, "A6": {"active": 1, "threshold": 2, "proposal": ["CV_00003600"], "approve": false}},
+      "checks": {"A5": {"days": 1, "limit": 3, "result": true}, "A6": {"active": 1, "threshold": 2, "proposal": ["CV_00003600"], "approve": false}},
       "gap": {"brief.case_transition": {"issue": "Change-only rule leaves case-only brief lines unspecified.", "fix": "Agree which case transitions require a delivered line.", "evidence": ["WORKFLOW.md:17", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43"]}}
     },
     {
       "date": "2026-12-09",
-      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:29-30", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
+      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:28-33", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
       "states": {"CV_00003600": {"state": "with_capestart", "entry": "2026-12-09", "evidence": "a16-approve"}},
-      "checks": {"A5": {"days": 2, "limit": 2, "result": true}, "A6": {"active": 2, "threshold": 2, "result": false}},
+      "checks": {"A5": {"days": 2, "limit": 3, "result": true}, "A6": {"active": 2, "threshold": 2, "result": false}},
       "brief": [{"deliveries": 1, "lines": [{"fact": "check_changed", "check": "A6", "evidence": "active count at K=2"}]}]
     },
     {
       "date": "2026-12-10",
-      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:29-30", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
+      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:28-33", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39", "WORKFLOW.md:18"],
       "states": {"CV_00003605": {"state": "with_capestart", "entry": "2026-12-10"}},
-      "checks": {"A5": {"days": 3, "limit": 2, "result": false, "case": "CV_00003604"}, "A6": {"active": 3, "threshold": 2, "result": false}},
-      "brief": [{"deliveries": 1, "lines": [{"fact": "review_age_block", "case": "CV_00003604", "evidence": "3 days exceeds test N=2"}]}]
+      "checks": {"A5": {"days": 3, "limit": 3, "result": true}, "A6": {"active": 3, "threshold": 2, "result": false}},
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "pending_work_reminder", "case": "CV_00003604", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 3}
+      ]}]
+    },
+    {
+      "date": "2026-12-11",
+      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:28-33", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
+      "checks": {"A5": {"days": 4, "limit": 3, "result": false, "case": "CV_00003604"}},
+      "brief": [{"deliveries": 1, "lines": [{"fact": "review_age_block", "case": "CV_00003604", "evidence": "4 days exceeds the 3-day limit"}]}]
+    },
+    {
+      "date": "2026-12-12",
+      "citations": ["WORKFLOW.md:25", "WORKFLOW.md:28-33", "WORKFLOW.md:39-45", "WORKFLOW.md:55-58", "AGENTS.md:104-115", ".spec/BUILD_TASKS.md:29", ".spec/BUILD_TASKS.md:33", ".spec/BUILD_TASKS.md:51-52", ".spec/BUILD_TASKS.md:64", "/t/datasets/bonescv/AGENTS.md:22", "/t/datasets/bonescv/AGENTS.md:39"],
+      "checks": {"A5": {"days": 5, "limit": 3, "result": false, "case": "CV_00003604"}}
     }
   ]
 }

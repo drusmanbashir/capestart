@@ -137,6 +137,38 @@
       ],
       "expect": [
         {
+          "date": "2026-12-06",
+          "citations": ["WORKFLOW.md:18"],
+          "brief": [{"deliveries": 1, "lines": [
+            {"fact": "pending_work_reminder", "case": "CV_00001203", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001204", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001205", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001206", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001207", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001208", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001209", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001210", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001211", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001212", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001213", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001214", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001215", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001216", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001217", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001218", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001219", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001220", "state": "map_draft", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001235", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001236", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001237", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "case": "CV_00001238", "state": "with_operator", "entry": "2026-12-05", "waiting_days": 1},
+            {"fact": "pending_work_reminder", "task": "overlap", "what": "answer overlap question", "opened": "2026-11-19", "waiting_days": 17},
+            {"fact": "pending_work_reminder", "task": "revised-cost", "what": "approve the revised Ohio estimate", "opened": "2026-12-02", "waiting_days": 4},
+            {"fact": "pending_work_reminder", "task": "start-date", "what": "confirm annotation start date", "opened": "2026-12-02", "waiting_days": 4},
+            {"fact": "pending_work_reminder", "task": "twenty-review", "what": "review 20 legacy returns", "opened": "2026-11-19", "waiting_days": 17}
+          ]}]
+        },
+        {
           "date": "2026-12-07",
           "citations": [
             "AGENTS.md:34",

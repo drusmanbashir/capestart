@@ -20,7 +20,7 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 - Chasers: when a CapeStart task passes its chase date unanswered, the agent drafts a chaser in the same thread. Every email goes out only after the operator approves it, and only from drusmanbashir@gmail.com, never gorlani123@gmail.com.
 - CapeStart sends a weekly progress update (cases done, hours) every Friday, the first on 2026-12-11. A missing update is a CapeStart task to chase.
 - Chase dates: 2 working days after a due date passes; 5 working days after an undated promise. Weekends do not count.
-- Brief: weekdays 07:30, Telegram.
+- Brief: weekdays 07:30, Telegram. Anything due on a weekend (reminder, chaser draft) goes in Monday's brief.
 
 ## Milestones
 | id | milestone | owner | depends | due | check |

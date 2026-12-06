@@ -14,10 +14,14 @@
   "expect": [
     {
       "date": "2026-12-07",
-      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:26-27", ".spec/SPREADSHEETS.md:34-35", "WORKFLOW.md:25", "WORKFLOW.md:44"],
+      "citations": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:26-27", ".spec/SPREADSHEETS.md:34-35", "WORKFLOW.md:25", "WORKFLOW.md:44", "WORKFLOW.md:18"],
       "states": {"CV_00002300": {"state": "rad_review", "entry": "2026-12-07"}, "CV_00002301": {"state": "rad_review", "entry": "2026-12-07"}},
       "raised": [{"case": "CV_00002300", "row": 2, "column": "annotated", "value": "", "rule": "CapeStart return requires CS"}],
-      "brief": [{"deliveries": 1, "lines": [{"fact": "sheet_violation", "case": "CV_00002300", "row": 2, "column": "annotated", "value": "", "rule": "CapeStart return requires CS"}]}],
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "sheet_violation", "case": "CV_00002300", "row": 2, "column": "annotated", "value": "", "rule": "CapeStart return requires CS"},
+        {"fact": "pending_work_reminder", "case": "CV_00002300", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0},
+        {"fact": "pending_work_reminder", "case": "CV_00002301", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0}
+      ]}],
       "gap": {"raised.row_missing": {"issue": "An absent row has no cell or row number.", "fix": "Report case ID and canonical return path as row missing.", "evidence": [".spec/SPREADSHEETS.md:22", ".spec/SPREADSHEETS.md:35", "WORKFLOW.md:44"], "proposed": {"case": "CV_00002301", "row": null, "column": "path", "value": null, "rule": "row missing"}}, "brief.case_transition": {"issue": "Change-only rule leaves case-only brief lines unspecified.", "fix": "Agree which case transitions require a delivered line.", "evidence": ["WORKFLOW.md:17", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43"]}}
     },
     {

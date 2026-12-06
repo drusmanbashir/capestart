@@ -21,9 +21,12 @@
   "expect": [
     {
       "date": "2026-12-07",
-      "citations": ["WORKFLOW.md:43-46", ".spec/SPREADSHEETS.md:36", "AGENTS.md:120-124", ".spec/BUILD_TASKS.md:19-20", ".spec/BUILD_TASKS.md:26", ".spec/BUILD_TASKS.md:34"],
+      "citations": ["WORKFLOW.md:43-46", ".spec/SPREADSHEETS.md:36", "AGENTS.md:120-124", ".spec/BUILD_TASKS.md:19-20", ".spec/BUILD_TASKS.md:26", ".spec/BUILD_TASKS.md:34", "WORKFLOW.md:18"],
       "states": {"CV_00002500": {"state": "rad_review", "entry": "2026-12-07", "version": "v1", "round": 0}},
-      "gap": {"brief.case_transition": {"issue": "Change-only rule leaves case-only brief lines unspecified.", "fix": "Agree which case transitions require a delivered line.", "evidence": ["WORKFLOW.md:17", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43"]}}
+      "gap": {"brief.case_transition": {"issue": "Change-only rule leaves case-only brief lines unspecified.", "fix": "Agree which case transitions require a delivered line.", "evidence": ["WORKFLOW.md:17", "../agent/spec/always_on_plan.md:9", "../agent/spec/always_on_plan.md:43"]}},
+      "brief": [{"deliveries": 1, "lines": [
+        {"fact": "pending_work_reminder", "case": "CV_00002500", "state": "rad_review", "entry": "2026-12-07", "waiting_days": 0}
+      ]}]
     },
     {
       "date": "2026-12-08",
