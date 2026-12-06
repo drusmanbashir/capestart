@@ -6,7 +6,7 @@ Finalise at least 100 bone-metastasis CTs in `/t/datasets/bonescv/images/` and `
 Serves: Barts test-set screening goal (April/May 2027).
 
 ## Deadline
-Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
+No deadlines set. Due dates, when set, go in `/home/ub/code/agent/agent/workflows/settings.yaml` under `milestones` (id: date).
 
 ## Rules (operator)
 - Follow the layout and review cycle in `/home/ub/code/capestart/AGENTS.md`. The shared folder contains `/s/insync/capestart/bones/images/`, `/s/insync/capestart/bones/segmentations/{case_id}/`, `/s/insync/capestart/bones/feedback_ub/` and the sheet. Tutorials are at `/s/insync/capestart/tutorials`. `/s/insync/capestart` and the shared sheet are read-only for the agent.
@@ -74,7 +74,6 @@ SRC = `/t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls` (source s
 Rows are never deleted from SRC or the shared sheet. A case is counted only once it is in `DS/manifest.txt` with its label in `DS/lms/`.
 
 ## Open questions
-- What are the exact deadline dates?
 
 ## Decisions
 - 2026-12-05 · Count only finalised `/t/datasets/bonescv` cases. `/t/datasets/bonespublic` never counts. · operator chat
