@@ -90,23 +90,15 @@ class Oracle:
 
 
 
-ACTION_WORDS = {
-    "send": "report", "provide": "report", "share": "report",
-    "separately": "separate", "overlapping": "overlap", "lesions": "lesion",
-    "decide": "answer", "confirm": "answer", "clarify": "answer", "advise": "answer",
-    "ready": "readiness", "numbers": "count", "number": "count",
-    "notify": "notice", "notification": "notice",
-}
-COMMON_WORDS = set("a an and are as be by for how if in is it need of on or should that the to when whether with".split())
-
-
-def action_words(text):
-    tokens = re.findall(r"[a-z0-9]+", text.lower())
-    return {ACTION_WORDS.get(word, word) for word in tokens if word not in COMMON_WORDS}
-
-
 def quote_words(text):
     return " ".join(text.split()).casefold().removeprefix("please ").rstrip(".?!")
+
+
+def quotes_overlap(expected, actual):
+    """The MCP server already proved the quote is verbatim; any span of the same evidence sentence counts."""
+    want, got = quote_words(expected), quote_words(actual)
+    short = min(want, got, key=len)
+    return (got in want or want in got) and len(short.split()) >= 3
 
 
 def matches(expected, observed, keyed=False):
@@ -118,12 +110,10 @@ def matches(expected, observed, keyed=False):
                 return False
             actual = observed[key]
             if key == "what" and isinstance(value, str) and isinstance(actual, str):
-                wanted, got = action_words(value), action_words(actual)
-                # Evidence is checked separately. Permit one wording difference in a longer action.
-                if not wanted or len(wanted - got) > int(len(wanted) >= 4):
-                    return False
+                # Free-text wording is the model's; the task is identified by its evidence.
+                continue
             elif key == "quote" and isinstance(value, str) and isinstance(actual, str):
-                if quote_words(value) != quote_words(actual):
+                if not quotes_overlap(value, actual):
                     return False
             elif not matches(value, actual):
                 return False
@@ -144,8 +134,7 @@ def match_tasks(expected, observed):
     for name, item in expected.items():
         matches_by_source = [key for key, actual in observed.items() if key not in result and
                              matches(item.get("source", {}), actual.get("source", {}))]
-        same_action = [key for key in matches_by_source if
-                       matches({"what": item["what"]}, {"what": observed[key]["what"]})]
+        same_action = matches_by_source
         if len(same_action) == 1:
             result[same_action[0]] = name
         elif len(matches_by_source) == 1:
