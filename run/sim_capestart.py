@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 from datetime import date, datetime, time, timedelta
+from time import monotonic
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -15,6 +16,8 @@ sys.path[:0] = [str(REPO / "run"), str(REPO), "/home/ub/code/agent"]
 from sim.actors import replay
 from sim.mail import ActorMail, ADDRESS, checked_send
 from sim.oracle import CASE_ID, DAILY, PERSISTENT, Oracle, compare, report, update, verdict
+from sim.wake_driver import WakeDriver
+from wake_models import TOKEN_FIELDS, model_id
 from sim.world import (BASE, CASE, LIVE_SHEET, OF, SHEET, World, FixtureError, SafetyError,
                        fixture_path, json_read, json_write, require, require_safe, sheet_path)
 
@@ -135,12 +138,13 @@ def history(scenarios):
 
 def plans_for(scenarios, selected):
     plans = []
-    if any(label in HISTORY for label in selected):
+    history_selected = [label for label in selected if label in HISTORY]
+    if history_selected:
         full = history(scenarios)
         if selected == SCENARIOS:
             plans.append(full)
         else:
-            through = scenarios[selected[0]]["end"]
+            through = max(scenarios[label]["end"] for label in history_selected)
             plans.append({**full, "end": through,
                           "events": [event for event in full["events"]
                                      if instant(event["at"]) <= wake(through, full["wake_time"])],
@@ -192,7 +196,7 @@ def plan_inputs(plan, prefixes):
     return inventory, expected, prefix_events
 
 
-def run_plan(root, mode, plan, inputs, rows):
+def run_plan(root, mode, model, plan, inputs, rows):
     name = plan["id"]
     scenario = name.split("-")[0]
     inventory, initial, prefix = inputs
@@ -204,6 +208,7 @@ def run_plan(root, mode, plan, inputs, rows):
     settings = {key: value for key, value in plan["settings"].items() if key != "branches"}
     mail = ActorMail(world, mode, f"{root.name}-{name.lower()}")
     seed = plan["seed"]
+    driver = WakeDriver(world, mail, settings, REPO / "run/wake.py", model, seed.get("prior_evidence", {}))
     day = plan["start"]
     try:
         world.seed(inventory)
@@ -211,6 +216,7 @@ def run_plan(root, mode, plan, inputs, rows):
         for event in prefix:
             at = instant(event["at"]).astimezone(LONDON)
             prefix_receipts[event["id"]] = replay(world, mail, event, at.date().isoformat())
+            driver.stage(event, prefix_receipts[event["id"]])
         if prefix:
             json_write(world.path("control/prefix.json"), prefix_receipts)
         json_write(world.path("control/seed.json"), {"name": seed["name"], "inventory": inventory,
@@ -232,18 +238,20 @@ def run_plan(root, mode, plan, inputs, rows):
                     "actor": event["actor"], "at": event["at"], "op": event["op"],
                     **replay(world, mail, event, at.date().isoformat()),
                 }
+                driver.stage(event, receipts[event["id"]])
                 next_event = next(events, None)
             frames = [frame for frame in plan["expect"] if frame["date"] == day]
             if frames:
                 last_citations = list(dict.fromkeys(cite for frame in frames for cite in frame["citations"]))
             scenario = "/".join(dict.fromkeys(frame.get("scenario", name) for frame in frames)) or name
-            expected, expected_world, results = oracle.checkpoint(scenario, day, frames, last_citations)
             inbox = mail.inbox(restart=any("restart" in receipt for receipt in receipts.values()))
             sheet = world.table() if world.sheet_available else {"block": "sheet read failed"}
+            workflow = driver.run(now, inbox, sheet)
+            expected, expected_world, results = oracle.checkpoint(scenario, day, frames, last_citations, workflow)
             json_write(world.path(f"expected/{day}.json"), {"date": day, "citations": last_citations,
                        "changes": frames, "expected": expected, "world": expected_world})
             actual = {"receipts": receipts, "mail": inbox, "sheet": sheet,
-                      "brief_deliveries": [], "workflow": None}
+                      "brief_deliveries": workflow["brief"], "workflow": workflow}
             json_write(world.path(f"observed/{day}.json"), actual)
             rows.extend(results)
             if receipts:
@@ -267,16 +275,18 @@ def run_plan(root, mode, plan, inputs, rows):
                 rows.append(verdict(scenario, day, f"world.{field}", status, value, observed,
                                     [f"{name}/observed/{day}.json"]))
             if settings.get("repeat_wake") == day:
-                saved = json_read(world.path(f"observed/{day}.json"))
-                resumed = {"receipts": {}, "mail": mail.inbox(restart=True), "sheet": world.table(),
-                           "brief_deliveries": [], "workflow": None}
+                resumed_inbox = mail.inbox(restart=True)
+                resumed_sheet = world.table()
+                resumed_workflow = driver.run(now, resumed_inbox, resumed_sheet)
+                resumed = {"receipts": {}, "mail": resumed_inbox, "sheet": resumed_sheet,
+                           "brief_deliveries": resumed_workflow["brief"], "workflow": resumed_workflow}
                 resumed_expected, _, repeated = Oracle(oracle.current).checkpoint(
-                    scenario, day, [], last_citations)
-                difference = compare(saved, resumed)
+                    scenario, day, [], last_citations, resumed_workflow)
+                difference = compare([inbox, sheet], [resumed_inbox, resumed_sheet])
                 rows.extend(repeated)
                 rows.append(verdict(scenario, day, "world.reopened_wake",
                                     "PASS" if difference == "PASS" else "FIXTURE ERROR",
-                                    saved, resumed, [f"{name}/observed/{day}.json"]))
+                                    [inbox, sheet], [resumed_inbox, resumed_sheet], [f"{name}/observed/{day}.json"]))
                 json_write(world.path(f"expected/{day}-repeat.json"), {"date": day,
                            "citations": last_citations, "expected": resumed_expected})
                 json_write(world.path(f"observed/{day}-repeat.json"), resumed)
@@ -289,13 +299,75 @@ def run_plan(root, mode, plan, inputs, rows):
                             str(error), [name]))
     finally:
         tempfile.tempdir = None
-    return {"name": name, "start": plan["start"], "end": plan["end"], "seed": seed["name"]}
+    return {"name": name, "start": plan["start"], "end": plan["end"], "seed": seed["name"], "metrics": driver.totals()}
 
 
 def create_run():
     require_safe(BASE.resolve(strict=True) == BASE and BASE.is_dir(), "unsafe simulator parent directory")
     return Path(tempfile.mkdtemp(prefix="sim-", dir=BASE))
 
+
+
+def selfcheck_wake(root):
+    import asyncio
+
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+    from sim.wake_driver import OUT
+    from wake import Paths, wake as run_wake
+    from wake_mcp import task_view
+
+    world = World(root)
+    paths = Paths(root, True)
+    out = root / OUT
+    ask = {"id": "ask", "original": "<ask@sim.invalid>", "side": "CS", "sender": "Finney", "at": "2026-12-07T08:00:00+00:00",
+           "thread": "scoped-thread", "topic": "Synthetic test", "body": "Please confirm the review date."}
+    proof = {**ask, "id": "proof", "original": "<proof@sim.invalid>", "side": "UB", "sender": "UB", "at": "2026-12-08T08:00:00+00:00",
+             "body": "The review is on Thursday."}
+    inputs = {"sheet": world.table(), "mail": [ask], "project_threads": [ask["thread"]]}
+    opened = {"message_id": "ask", "owner": "UB", "what": "confirm the review date",
+              "quote": ask["body"], "due": None}
+    answers = {"ask": [("open_task", opened)]}
+    run_wake(paths, wake("2026-12-07", "09:00"), "stub:perfect", inputs, answers)
+    recorded = task_view(out)
+    require(len(recorded) == 1 and next(iter(recorded.values()))["source"]["quote"] == ask["body"],
+            "fixture task did not reach the journal")
+    task_id = next(iter(recorded))
+    context = out / "stdio-test.json"
+    json_write(context, {"wake": proof["at"], "new": [proof], "messages": [ask, proof],
+                         "shared": str(paths.shared), "files": {}})
+
+    async def verify_stdio():
+        cfg = StdioServerParameters(command=sys.executable,
+                                   args=[str(REPO / "run/wake_mcp.py"), str(context)])
+        async with stdio_client(cfg) as (rx, tx):
+            async with ClientSession(rx, tx) as session:
+                await session.initialize()
+                tools = await session.list_tools()
+                require({tool.name for tool in tools.tools} == {
+                    "list_new_messages", "list_open_tasks", "open_task", "close_task", "skip_message"},
+                    "unexpected MCP tools")
+                listed = await session.call_tool("list_new_messages", {})
+                require(not listed.isError and "Thursday" in listed.content[0].text, "MCP list failed")
+                bad = await session.call_tool("close_task", {"task_id": task_id, "message_id": "ask",
+                                              "quote": ask["body"]})
+                require(bad.isError, "MCP wrongly accepted same-source settlement")
+                quote = await session.call_tool("close_task", {"task_id": task_id, "message_id": "proof",
+                                                "quote": "An invented answer"})
+                require(quote.isError, "MCP wrongly accepted an invented quote")
+                extra = await session.call_tool("close_task", {"task_id": task_id, "message_id": "proof",
+                                                "quote": "The  review is on Thursday."})
+                require(not extra.isError, f"MCP rejected verbatim evidence: {extra.content}")
+
+    asyncio.run(verify_stdio())
+    context.unlink()
+    require(task_view(out)[task_id]["status"] == "done", "MCP settlement missing from journal")
+    later = {**proof, "id": "unhandled", "original": "<late@sim.invalid>", "at": "2026-12-09T08:00:00+00:00", "body": "A new message."}
+    bad = run_wake(paths, wake("2026-12-09", "09:00"), "stub:bad", {**inputs, "mail": [ask, later]})
+    brief = (out / "brief/2026-12-09.md").read_text()
+    require(bad["rejected_tool_calls"] == 3 and bad["unhandled_messages"] == 1
+            and "Unhandl" in brief and "unhandled" in brief, "bad calls or unhandled mail were lost")
+    return "Wake and MCP stdio — five tools, valid settlement, invalid calls rejected, unhandled mail reported"
 
 def selfcheck(root):
     from email.message import EmailMessage
@@ -376,31 +448,76 @@ def selfcheck(root):
     require(opening["threads"] == response["threads"] and len(mail.inbox()) == 2,
             "local reply did not reach both bound mailboxes")
     lines.append("Local tagged opening and reply — PASS")
+    lines.append(selfcheck_wake(root))
     (root / "selfcheck.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     print(f"Selfcheck output {root}")
     return 0
 
 
-def main(args):
-    root = create_run()
-    if args.command == "selfcheck":
-        return selfcheck(root)
-    selected = SCENARIOS if args.scenario == "all" else [args.scenario]
+def simulate(root, selected, mode, model):
     needed = list(dict.fromkeys([*HISTORY, *selected]))
-    rows = []
-    completed = []
+    rows, completed = [], []
     try:
+        model_id(model)
         scenarios = load_scenarios(needed)
         prefixes = {"history": history(scenarios), **scenarios}
         plans = plans_for(scenarios, selected)
         prepared = [(plan, plan_inputs(plan, prefixes)) for plan in plans]
         for plan, inputs in prepared:
-            completed.append(run_plan(root, args.mail, plan, inputs, rows))
+            completed.append(run_plan(root, mode, model, plan, inputs, rows))
     except (SafetyError, FixtureError, ValueError, KeyError, OSError) as error:
         rows.append(verdict("driver", None, "preflight or safety", "FIXTURE ERROR", None, str(error), []))
     counts = report(root, rows, completed)
-    print(f"{len(selected)} scenarios · {len(completed)} world replays · {args.mail} mail")
+    return counts, rows, completed
+
+
+def pass_rate(rows, tasks):
+    graded = [row for row in rows if (row["field"] == "tasks") == tasks and
+              not row["field"].startswith("world.") and row["verdict"] in {"PASS", "FAIL"}]
+    passed = sum(row["verdict"] == "PASS" for row in graded)
+    return {"pass": passed, "total": len(graded), "rate": passed / len(graded) if graded else None}
+
+
+def bench(root, models, selected):
+    results = []
+    for number, model in enumerate(models, 1):
+        model_id(model)
+        folder = root / f"model-{number}"
+        folder.mkdir(mode=0o700)
+        start = monotonic()
+        counts, rows, runs = simulate(folder, selected, "local", model)
+        totals = {key: sum(run["metrics"][key] for run in runs) for key in
+                  (*TOKEN_FIELDS, "wall_seconds", "unhandled_messages", "rejected_tool_calls", "model_errors")}
+        results.append({"model": model, "task_fields": pass_rate(rows, True), "other_fields": pass_rate(rows, False),
+                        "counts": counts, "tokens": {key: totals.pop(key) for key in TOKEN_FIELDS},
+                        "model_wall_seconds": totals.pop("wall_seconds"), "wall_seconds": monotonic() - start,
+                        **totals, "report": str(folder / "report.json")})
+    json_write(root / "bench.json", {"scenarios": selected, "models": results})
+    lines = ["# CapeStart wake benchmark", "",
+             "| Model | Task fields | Other fields | Rejected calls | Unhandled mail | Input | Cache read | Cache write | Output | Wall s |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for row in results:
+        scores = [f"{row[key]['pass']}/{row[key]['total']}" for key in ("task_fields", "other_fields")]
+        cols = [row["model"], *scores, row["rejected_tool_calls"], row["unhandled_messages"],
+                *(row["tokens"][key] for key in TOKEN_FIELDS), round(row["wall_seconds"], 2)]
+        lines.append("| " + " | ".join(str(value) for value in cols) + " |")
+    (root / "bench.md").write_text("\n".join(lines) + "\n")
+    print(f"Benchmark {root}/bench.md and {root}/bench.json")
+    return int(any(row["counts"]["FIXTURE ERROR"] for row in results))
+
+
+def main(args):
+    root = create_run()
+    if args.command == "selfcheck":
+        return selfcheck(root)
+    if args.command == "bench":
+        selected = SCENARIOS if args.scenarios == "all" else args.scenarios.split(",")
+        require(selected and set(selected) <= set(SCENARIOS), "unknown benchmark scenario")
+        return bench(root, args.models.split(","), selected)
+    selected = SCENARIOS if args.scenario == "all" else [args.scenario]
+    counts, rows, completed = simulate(root, selected, args.mail, args.model)
+    print(f"{len(selected)} scenarios · {len(completed)} world replays · {args.mail} mail · {args.model}")
     print(" · ".join(f"{status} {count}" for status, count in counts.items()))
     print(f"Reports {root}/report.md and {root}/report.json")
     if counts["FIXTURE ERROR"]:
@@ -414,6 +531,10 @@ if __name__ == "__main__":
     run = commands.add_parser("run", help="replay one scenario or the complete design walk")
     run.add_argument("scenario", choices=[*SCENARIOS, "all"])
     run.add_argument("--mail", choices=["local", "gmail"], default="local")
+    run.add_argument("--model", default="stub:bad")
+    benchmark = commands.add_parser("bench", help="compare model adapters using local mail")
+    benchmark.add_argument("--models", required=True)
+    benchmark.add_argument("--scenarios", default="all")
     commands.add_parser("selfcheck", help="prove the comparator and safety boundaries reject injected failures")
     args = parser.parse_args()
     raise SystemExit(main(args))

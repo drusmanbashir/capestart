@@ -4,5 +4,6 @@
   "cc": "",
   "subject": "Next batch: update on {cases}",
   "thread_subject": "Next batch",
-  "body_html": "Hi Finney,<br><br>I hope you are well. I haven't yet received a return for {cases}, which were shared {days} days ago.<br><br>Could you please send me a short update on where these cases stand and when I can expect them? Please let me know if anything is holding them up.<br><br>Thanks,<br>Usman"
+  "body_html": "Hi Finney,<br><br>I hope you are well. I haven't yet received a return for {cases}, which were shared {days} days ago.<br><br>Could you please send me a short update on where these cases stand and when I can expect them? Please let me know if anything is holding them up.<br><br>Thanks,<br>Usman",
+  "task_body_html": "Hello,<br><br>Could you please send an update on this outstanding action from {days} days ago: {cases}? Please tell me when we can expect it and whether anything is holding it up.<br><br>Thanks,<br>Usman"
 }

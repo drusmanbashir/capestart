@@ -65,7 +65,12 @@ def fault(world, mail, args):
     if kind == "copy_original_mail":
         return mail.copy_from_both_accounts(target)
     if kind == "restart":
-        return {"restart": target, "ledger_empty": not any(world.path("always_on/wf-capestart").iterdir())}
+        ledger = world.path("always_on/wf-capestart")
+        if value:
+            number = len(list(world.path("control").glob("restarted-ledger-*")))
+            ledger.rename(world.path(f"control/restarted-ledger-{number + 1}"))
+            ledger.mkdir()
+        return {"restart": target, "ledger_empty": not any(ledger.iterdir())}
     if kind == "mail_read":
         world.mail_available = value
         return {"mail_read_available": value}
@@ -139,6 +144,8 @@ def reply(world, mail, event):
                 draft["status"] = "sent"
                 json_write(world.path(draft["path"]), draft)
                 receipt.update({"item": item, "approval": "sent fixture sample"})
+                if "product_draft" in draft:
+                    receipt.update({"approval": "sent approved wake draft", "product_draft": draft["product_draft"]})
     path = world.path(f"world/operator_mailbox/{event['id']}.json")
     json_write(path, {**receipt, "actor": actor, "text": text})
     require(json_read(path)["text"] == text, "operator mailbox receive failed")

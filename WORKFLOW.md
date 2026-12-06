@@ -19,7 +19,8 @@ Parent goal April/May 2027 `<exact date>`. Bone n = 100 by `<date>`.
 - Email record: each wake reads the CapeStart threads in drusmanbashir@gmail.com (mail to or from `@capestart.com`), read-only. Every request or commitment in them becomes a task in `/s/agent_rw/always_on/wf-capestart/tasks.tsv` (opened, owner CS or UB, what, source message date and sender, chase date, status). A task is marked done only when a later email or a file in the shared folder settles it, and the brief quotes that evidence.
 - Chasers: when a CapeStart task passes its chase date unanswered, the agent drafts a chaser in the same thread. Every email goes out only after the operator approves it, and only from drusmanbashir@gmail.com, never gorlani123@gmail.com.
 - CapeStart sends a weekly progress update (cases done, hours) every Friday, the first on 2026-12-11. A missing update is a CapeStart task to chase.
-- Chase dates: 2 working days after a due date passes; 5 working days after an undated promise. Weekends do not count.
+- Chase dates: 2 working days after a due date passes; 5 working days after an undated promise; for a promise tied to an event ("after the first five cases"), 2 working days after the scan observes the event. Weekends do not count. A Friday deadline ends at midnight London time.
+- A map that changes after `Accepted` returns to `rad_review` until accepted again.
 - Brief: weekdays 07:30, Telegram. Anything due on a weekend (reminder, chaser draft) goes in Monday's brief.
 
 ## Milestones
