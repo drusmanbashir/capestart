@@ -10,4 +10,4 @@ readme = "README.md"
 requires-python = ">=3.9"
 
 [tool.setuptools]
-py-modules = ["capestart_filters", "capestart_related", "spreadsheet_download"]
+py-modules = ["case_states", "email_draft", "capestart_filters", "capestart_related", "spreadsheet_download"]

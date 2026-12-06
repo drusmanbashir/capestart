@@ -88,13 +88,10 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 - `.spec/SLICER.md`: Slicer help, including how to load segmentations for my review.
 - `spine/AGENTS.md`: spine burden scoring from mid-sagittal frames.
 - `WORKFLOW.md`: goal, milestones, case states of the always-on workflow `wf-capestart`.
-- `run/case_states.py`: case-state scan → ledger.
+- `case_states.py`: case-state scan → ledger.
 - `run/file_case.py`: file an accepted case into DS.
-- `run/email_draft.py` + `emails/`: CapeStart email templates → Gmail draft, never sent.
-- `run/sim_capestart.py`: replay synthetic cases with `run all --mail local` or check the simulator with `selfcheck`.
-- `run/wake.py`: read-only daily CapeStart wake and private workflow records.
-- `run/wake_mcp.py`: five validated tools for recording and settling email obligations.
-- `.spec/WAKE.md`: wake sequence, model adapters and benchmark contract.
+- `email_draft.py` + `emails/`: CapeStart email templates → Gmail draft, never sent.
+- CapeStart workflow, simulator and harness rules: `/home/ub/code/agent/agent/workflows/capestart/AGENTS.md`.
 
 
 # Active project

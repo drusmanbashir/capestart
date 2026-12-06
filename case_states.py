@@ -1,9 +1,11 @@
 """Reconcile the CapeStart case ledger from read-only inputs."""
 import csv
+import hashlib
+import json
 import re
 import subprocess
 from collections import Counter, defaultdict
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -12,14 +14,30 @@ import nrrd
 import numpy as np
 from openpyxl import load_workbook
 
-from sim.world import HEADERS, digest
-from wake_mcp import append_jsonl, read_jsonl
+HEADERS = ("path annotated ub_notes capestart_notes report_morphology "
+           "report_burden report_evidence date_added").split()
 
 JOIN = re.compile(r"(?:CV|bonescv)_(\d{8})", re.I)
 CASE_FILE = re.compile(r"images/((?:CV|bonescv)_\d{8})\.nii\.gz")
 VERDICT = re.compile(r"^\s*(accepted|revise)\b", re.I)
 LEGACY = {"pilot", "batch1", "batch2", "batch2-commissioned"}
 PILOT = {f"CV_{n:08d}" for n in (769, 2047, 3749, 6810, 11169, 12639)}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_jsonl(path):
+    if path.exists():
+        with path.open() as stream:
+            return [json.loads(line) for line in stream]
+    return []
+
+
+def append_jsonl(path, row):
+    with path.open("a") as stream:
+        stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def case_id(text):

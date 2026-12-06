@@ -17,7 +17,7 @@ from pathlib import Path
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-EMAILS = Path(__file__).resolve().parent.parent / "emails"
+EMAILS = Path(__file__).resolve().parent / "emails"
 TOKEN = "/s/agent_rw/secrets/google/drusmanbashir/gmail_rw.json"
 PH = re.compile(r"\{(\w+)\}")
 
