@@ -5,7 +5,7 @@ import json
 import re
 import subprocess
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -20,6 +20,7 @@ HEADERS = ("path annotated ub_notes capestart_notes report_morphology "
 JOIN = re.compile(r"(?:CV|bonescv)_(\d{8})", re.I)
 CASE_FILE = re.compile(r"images/((?:CV|bonescv)_\d{8})\.nii\.gz")
 VERDICT = re.compile(r"^\s*(accepted|revise)\b", re.I)
+DATE_ADDED_REQUIRED_FROM = "2026-12-03"
 LEGACY = {"pilot", "batch1", "batch2", "batch2-commissioned"}
 PILOT = {f"CV_{n:08d}" for n in (769, 2047, 3749, 6810, 11169, 12639)}
 
@@ -196,6 +197,18 @@ class Scan:
         if self.state.get("alerts", {}).get(key) != self.alerts[key]:
             self.raised.append(issue)
 
+    def predates_date_requirement(self, paths):
+        """Use file creation as an upper bound on when an existing share was made."""
+        if not all(path.is_file() for path in paths):
+            return False
+        result = subprocess.run(["stat", "--format=%W", "--", *paths],
+                                capture_output=True, text=True)
+        if result.returncode:
+            return False
+        births = [int(value) for value in result.stdout.splitlines()]
+        return all(stamp > 0 and datetime.fromtimestamp(stamp, timezone.utc).date().isoformat()
+                   < DATE_ADDED_REQUIRED_FROM for stamp in births)
+
     def sheet(self, values, batches):
         if isinstance(values, dict):
             return None
@@ -216,7 +229,7 @@ class Scan:
                 continue
             case = case_id(result[1])
             candidates[case].append((number, path, cells))
-        result, present = {}, {}
+        result, present, unknown = {}, {}, {}
         for case, matches in candidates.items():
             if len(matches) != 1:
                 for number, path, _ in matches:
@@ -249,12 +262,26 @@ class Scan:
             elif day and workbook_day and day != workbook_day:
                 self.raise_cell(case, number, "date_added", added, "date_added must match the share date")
                 day = workbook_day
-            elif not added and workbook_day and workbook_day >= "2026-12-03":
-                self.raise_cell(case, number, "date_added", added, "required for cases shared from 2026-12-03")
+            elif not added and workbook_day and workbook_day >= DATE_ADDED_REQUIRED_FROM:
+                self.raise_cell(case, number, "date_added", added,
+                                f"required for cases shared from {DATE_ADDED_REQUIRED_FROM}")
             elif not added and not workbook_day:
-                self.alert(f"unknown-share:{case}", "unknown_share_date", case=case, row=number)
+                unknown[case] = path
             result[case] = {"row": number, "owner": owner, "notes": notes,
                             "verdict": match[1].lower() if match else None, "shared": day or workbook_day}
+        if unknown and not self.paths.sim:
+            ds = self.paths.ds
+            filed = {case_id(line.strip()) for line in (ds / "manifest.txt").read_text().splitlines()}
+            for case, path in list(unknown.items()):
+                shared = self.paths.shared / path
+                if self.predates_date_requirement([shared]):
+                    del unknown[case]
+                elif case in filed:
+                    name = f"{self.paths.project}_{case[3:]}.nii.gz"
+                    if self.predates_date_requirement([ds / "images" / name, ds / "lms" / name]):
+                        del unknown[case]
+        if unknown:
+            self.alert("unknown-share-date", "unknown_share_date", count=len(unknown), cases=sorted(unknown))
         disappeared = {case: missing.get(case, 0) + 1 for case in old.keys() - present.keys()}
         self.state["sheet_rows"] = {**old, **present}
         self.state["missing_rows"] = disappeared
@@ -368,7 +395,7 @@ class Scan:
             boxes = sorted(folder.glob("*.mrk.json")) if folder else []
             private_map = private.get(case)
             box_evidence = dataset_boxes.get(case)
-            if boxes and batch in LEGACY and (private_map or case not in dataset_maps):
+            if boxes and (private_map or case not in dataset_maps):
                 box_evidence = boxes[0]
             current = dict(old)
             current.setdefault("round", 0)
@@ -398,10 +425,9 @@ class Scan:
                             "since": record["proof_since"], "sha256": record["sha256"]}
                     if "first_return" not in current:
                         current["first_return"] = record["at"]
-            elif folder and batch not in LEGACY:
-                reason = "boxes require a legacy batch" if boxes else "missing canonical full map"
+            elif folder and not boxes and batch not in LEGACY:
                 self.alert(f"invalid-return:{case}", "invalid_return", case=case,
-                           path=self.paths.name(folder), evidence=reason)
+                           path=self.paths.name(folder), evidence="missing canonical full map")
             if folder and folder.is_dir():
                 for path in folder.iterdir():
                     if (path.is_dir() or (path != returned and path.suffix.lower() not in {".mrml", ".png", ".mrb"}
@@ -680,6 +706,12 @@ class Scan:
                                   for case, path in changes)
         for event in self.events:
             append_jsonl(self.paths.out / "changes.jsonl", event)
+        if "queued_brief" in self.state:
+            self.state["queued_brief"] = [
+                line for line in self.state["queued_brief"]
+                if not (line["fact"] == "unknown_share_date" and "row" in line)
+                and not (line["fact"] == "invalid_return" and line.get("evidence") == "boxes require a legacy batch")
+            ]
         self.state.update(cases=results, alerts=self.alerts, scanned=True, last_scan=self.now.isoformat())
         return results
 
