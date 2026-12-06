@@ -98,7 +98,7 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 Ref file: `CURRENTPROJECT.yaml` (`Name`, `Source_folder`, `dest_folder`, `capestart_folder`). Read it first.
 
 # Review cycle
-Select → share → review → move accepted cases out. All paths and names follow Folder structure.
+Select → share → review → move accepted cases out. All paths and names follow Folder structure. Every file, folder and sheet cell each move changes: `WORKFLOW.md` § Case moves (that table wins on any conflict).
 
 ## 1. Case selection (spreadsheet-based)
 - Read first: `.spec/SPREADSHEETS.md`, `DS/AGENTS.md`, and for bones `spine/AGENTS.md` (image burden scores).

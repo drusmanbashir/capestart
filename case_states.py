@@ -277,11 +277,44 @@ class Scan:
             at = self.now.isoformat()
         return {"path": name, "sha256": sha, "evidence": event, "at": at, "proof_since": proof_since}
 
+    def dataset_boxes(self):
+        ds = self.paths.ds
+        folder = ds / "segmentations"
+        maps = {case for path in (ds / "lms").glob("*.nii.gz")
+                if path.is_file() and (case := path_case(path))}
+        markups = defaultdict(list)
+        for path in sorted([*folder.glob("*"), *folder.glob("*/*")]):
+            if path.parent == folder:
+                prefix = path.name.split(".", 1)[0].split("_", 2)[:2]
+                case = case_id("_".join(prefix))
+            else:
+                case = case_id(path.parent.name)
+            if not case or not path.is_file():
+                continue
+            if path.name.endswith((".seg.nrrd", ".nii.gz")):
+                maps.add(case)
+            elif path.name.endswith(".mrk.json"):
+                markups[case].append(path)
+        boxes = {}
+        for case in sorted(markups.keys() - maps):
+            for path in markups[case]:
+                try:
+                    is_box = any(markup["type"] == "ROI" for markup in json.loads(path.read_text())["markups"])
+                except (ValueError, KeyError, TypeError):
+                    name = self.paths.name(path)
+                    self.alert(f"invalid-markup:{name}", "invalid_dataset_markup", case=case, evidence=name)
+                    continue
+                if is_box:
+                    boxes[case] = path
+                    break
+        return boxes, maps
+
     def cases(self, rows, batches, excluded, candidates, proposed):
         shared, ds = self.paths.shared, self.paths.ds
         prev = self.state.get("cases", {})
         manifest = [case for line in (ds / "manifest.txt").read_text().splitlines()
                     if (case := case_id(line.strip()))]
+        dataset_boxes, dataset_maps = self.dataset_boxes()
         ct = {case: path for path in (shared / "images").glob("*.nii.gz") if (case := path_case(path))}
         returns = {case: path for path in (shared / "segmentations").iterdir()
                    if (case := case_id(path.name)) and path.is_dir()}
@@ -320,7 +353,7 @@ class Scan:
         }
         if duplicates or unpaired:
             self.alert("manifest", "check_block", check="A7", duplicate=duplicates, unpaired=unpaired)
-        keys = set(ct) | set(returns) | set(feedback) | set(manifest) | candidates | set(proposed)
+        keys = set(ct) | set(returns) | set(feedback) | set(manifest) | candidates | set(proposed) | set(dataset_boxes)
         results, valid, info = {}, {}, []
         for case in sorted(keys):
             old = prev.get(case, {})
@@ -333,6 +366,10 @@ class Scan:
             share_day = row.get("shared") or share_day
             owner, verdict = row.get("owner", ""), row.get("verdict")
             boxes = sorted(folder.glob("*.mrk.json")) if folder else []
+            private_map = private.get(case)
+            box_evidence = dataset_boxes.get(case)
+            if boxes and batch in LEGACY and (private_map or case not in dataset_maps):
+                box_evidence = boxes[0]
             current = dict(old)
             current.setdefault("round", 0)
             fresh_return = None
@@ -382,8 +419,8 @@ class Scan:
                 info.append(case)
 
             new_state, entry, evidence, sha = self.case_state(
-                case, current, old, scan, boxes, batch, share_day, owner, verdict, row,
-                fresh_return, fb, private.get(case), case in final, proposed.get(case), case in candidates)
+                case, current, old, scan, boxes, box_evidence, batch, share_day, owner, verdict, row,
+                fresh_return, fb, private_map, case in final, proposed.get(case), case in candidates)
             if new_state is None:
                 continue
             changed = (old.get("state"), old.get("sha256")) != (new_state, sha)
@@ -416,7 +453,7 @@ class Scan:
         self.check_tasks(results, counts, candidates, proposed)
         return results
 
-    def case_state(self, case, current, old, scan, boxes, batch, share_day, owner, verdict, row,
+    def case_state(self, case, current, old, scan, boxes, box_evidence, batch, share_day, owner, verdict, row,
                    returned, feedback, private, final, proposed, candidate):
         if final:
             key = f"{self.paths.project}_{case[3:]}.nii.gz"
@@ -479,7 +516,7 @@ class Scan:
             return prior_state, old["entry"], old["evidence"], picked_sha
         if prior_state == "revision_awaiting_handoff" and not handoff:
             return prior_state, old["entry"], old["evidence"], old["sha256"]
-        legacy_feedback = feedback and batch in LEGACY and not returned
+        legacy_feedback = feedback and not returned and (batch in LEGACY or box_evidence or prior_state == "map_draft")
         if (handoff and prior_state == "revision_awaiting_handoff") or legacy_feedback:
             current["handoff_return_sha"] = returned["sha256"] if returned else None
             at = handoff["at"] if handoff else None
@@ -495,10 +532,10 @@ class Scan:
             return "rad_review", at[:10] if at else None, returned["evidence"], returned["sha256"]
         if owner == "UB" and scan:
             return "with_operator", share_day if not old else self.day, self.paths.name(scan), None
-        if batch in LEGACY and boxes:
-            path = private or boxes[0]
+        if box_evidence:
+            path = private or box_evidence
             evidence, at = self.file_event(path)
-            return ("map_draft" if private else "boxes_returned",
+            return ("map_draft" if private else "box_only",
                     at[:10] if at else None, evidence, None)
         if scan:
             return "with_capestart", share_day, self.paths.name(scan), None
