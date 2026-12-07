@@ -90,7 +90,7 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 - `.spec/CASE_STATES.md`: case states and what each move changes.
 - `.spec/MAIL.md`: CapeStart mail ledger, chasers, weekly update, chase dates.
 - `spine/AGENTS.md`: spine burden scoring from mid-sagittal frames.
-- `WORKFLOW.md`: goal, milestones, case states of the always-on workflow `wf-capestart`.
+- `WORKFLOW.md`: goal, rules, case states of the always-on workflow `wf-capestart`.
 - `case_states.py`: case-state scan → ledger.
 - `run/file_case.py`: file an accepted case into DS.
 - `email_draft.py` + `emails/`: CapeStart email templates → Gmail draft, never sent.
