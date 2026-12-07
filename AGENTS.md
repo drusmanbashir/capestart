@@ -86,6 +86,9 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 - `.spec/SPREADSHEETS.md`: rules for dataset annotation spreadsheets (pending vs `_annotated`, columns, size).
 - `.spec/BONES.md`: pointer to the bone dataset rules (`/t/datasets/bonescv/AGENTS.md`: layout, Duplicates rule, moderate-burden sheets, report screening).
 - `.spec/SLICER.md`: Slicer help, including how to load segmentations for my review.
+- `.spec/PROPOSE.md`, `.spec/REVIEW.md`: review cycle steps 1–4.
+- `.spec/CASE_STATES.md`: case states and what each move changes.
+- `.spec/MAIL.md`: CapeStart mail ledger, chasers, weekly update, chase dates.
 - `spine/AGENTS.md`: spine burden scoring from mid-sagittal frames.
 - `WORKFLOW.md`: goal, milestones, case states of the always-on workflow `wf-capestart`.
 - `case_states.py`: case-state scan → ledger.
@@ -98,40 +101,10 @@ Layout and names are in `DS/AGENTS.md` (bones: `images/`, `lms/`, `segmentations
 Ref file: `CURRENTPROJECT.yaml` (`Name`, `Source_folder`, `dest_folder`, `capestart_folder`). Read it first.
 
 # Review cycle
-Select → share → review → move accepted cases out. All paths and names follow Folder structure. Every file, folder and sheet cell each move changes: `WORKFLOW.md` § Case moves (that table wins on any conflict).
+Select → share → review → move accepted cases out. All paths and names follow Folder structure. Every file, folder and sheet cell each move changes: `.spec/CASE_STATES.md` § Case moves (that table wins on any conflict).
 
-## 1. Case selection (spreadsheet-based)
-- Read first: `.spec/SPREADSHEETS.md`, `DS/AGENTS.md`, and for bones `spine/AGENTS.md` (image burden scores).
-- Select only from the pending sheet, never ad hoc.
-- Pick low to medium burden (see Best scans). Skip rows marked heavy, rows with `annotated` filled, and cases already in `OF/images/` or in `DS/manifest.txt`.
-- One scan per patient (Duplicates rule in `DS/AGENTS.md`).
-- Put the proposal in PROP. JPGs: ideally a sagittal and a coronal. They may share one panel; size it to half the width and the full height of the LG monitor's resolution.
-- Give me the full paths to the folder and the spreadsheet. Nothing is shared until I approve the list.
-
-## 2. Sharing cases with Capestart
-- Copy each approved scan to `OF/images/` and add it to the Capestart sheet in OF.
-- Keep a copy of the batch sheet in `DS/spreadsheets/` (e.g. `capestart_bone_batch_<n>_<yyyy-mm-dd>.xlsx`).
-- Shared cases are marked also in  the source dataset spreadsheet. For bonescv, that is /t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls
- - The annotated column is marked capestart for all cases in images/
-
-## 3. Reviewing cases
-Capestart annotate the cases in `OF/images/` and update the sheet in OF. I review each case (load it as in `.spec/SLICER.md`). The outcome is *Accept* or *Correct*; it goes in the batch review sheet in `DS/spreadsheets/` (`<batch sheet>_review.xlsx`).
-
-### Correct
-- In the ub_notes column add 'Revise'
-- I may add assets (screenshots, videos) in `OF/feedback_ub/`.
-- Capestart revise the case, and it comes back for another review.
-- Cycle may repeat until I accept.
-
-### Accept
-- In the ub_notes column add 'Accepted'
-Acceptance applies to a segmentation map, never to bounding boxes alone: a case with only Capestart boxes is not accepted, however good the boxes. Go to step 4, but only after I have confirmed acceptance of its segmentation map.
-
-## 4. Moving accepted cases out
-- Move the case out of `OF/images/` into DS.
-- In DS, file the image and a same-named label map as `DS/AGENTS.md` says (convert the segmentation if needed; check its geometry against the CT). Keep the filed segmentation in `DS/segmentations/` as well, and move the case's `OF/segmentations/{case_id}/` folder there beside it.
-- Add the case_id to `DS/manifest.txt` (case IDs only).
-- Spreadsheets: update both the Capestart sheet in OF and the source sheet in DS (bones: `annotated` = `capestart`, acceptance in `ub_notes`). I sometimes do this myself; check first and fill in only what I have not.
+- Case selection and sharing: `.spec/PROPOSE.md`.
+- Review, accept/revise and filing into DS: `.spec/REVIEW.md`.
 
 
 # Conflicts

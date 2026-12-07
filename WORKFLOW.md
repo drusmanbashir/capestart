@@ -10,10 +10,7 @@ Serves: Barts test-set screening goal (April/May 2027).
 - Only the runner's folder/sheet scan or an operator reply can set a case state.
 - Acceptance requires a segmentation map. Record `Accepted` or `Revise` in `ub_notes`.
 - CapeStart returns full segmentations (`<case>.seg.nrrd`) only. Boxes exist only in legacy batches 1–2.
-- Email record: each wake reads the CapeStart threads in drusmanbashir@gmail.com (mail to or from `@capestart.com`, from 2026-10-01 on), read-only. Every request or commitment in them becomes a task in `/s/agent_rw/always_on/wf-capestart/tasks.json`. A task is marked done only when a later email or a file in the shared folder settles it, and the ledger records that evidence.
-- Chasers: when a CapeStart task passes its chase date unanswered, the agent drafts a chaser in the same thread. Every email goes out only after the operator approves it, and only from drusmanbashir@gmail.com, never gorlani123@gmail.com.
-- CapeStart sends a weekly progress update (cases done, hours) every Friday, the first on 2026-12-11. A missing update is a CapeStart task to chase.
-- Chase dates: 2 working days after a due date passes; 5 working days after an undated promise; for a promise tied to an event ("after the first five cases"), 2 working days after the scan observes the event. Weekends do not count. A Friday deadline ends at midnight London time.
+- CapeStart mail, chasers, weekly update: `/home/ub/code/capestart/.spec/MAIL.md`.
 - A map that changes after `Accepted` returns to `rad_review` until accepted again.
 - Tutorials: made by the tutorials workflow (`/home/ub/code/agent/agent/workflows/tutorials/WORKFLOW.md`), which CapeStart uses for its annotator tutorials, for now bone annotation in Slicer. Drafts go in `/s/screencasts/drafts/<tutorial>/`; a final goes only to the folder the operator names for it; naming `/s/insync/capestart/tutorials` is the operator's approval to write there.
 - Cases marked `UB` are finished by the operator. Shared-sheet values follow `/home/ub/code/capestart/.spec/SPREADSHEETS.md` § Shared CapeStart sheet for everyone.
@@ -33,37 +30,7 @@ Serves: Barts test-set screening goal (April/May 2027).
 | A7 | 100 cases finalised | human | A5 | | `test $(wc -l < /t/datasets/bonescv/manifest.txt) -ge 100` |
 
 ## Case states
-Main stream (all new cases; CapeStart returns full segmentations):
-- `candidate` = blank `annotated` field in the case row in `/t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls`.
-- `proposed` = CT in a folder under `/s/agent_rw/assets/capestart/proposal/bones/` awaiting approval.
-- `with_operator` = `annotated` = `UB` in the shared sheet, no verdict: the operator segments the case.
-- `with_capestart` = `annotated` blank (pending) or `CS`, CT in `/s/insync/capestart/bones/images/`, no returned `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` and no map in `/s/insync/capestart/bones/feedback_ub/`.
-- `capestart_review` = `/s/insync/capestart/bones/feedback_ub/<case>.seg.nrrd` sent for CapeStart to review and correct (after a `Revise`, or a legacy map entering the stream), not yet returned.
-- `rad_review` = CapeStart's `/s/insync/capestart/bones/segmentations/<case>/<case>.seg.nrrd` returned, no verdict.
-- `final` = case in `/t/datasets/bonescv/manifest.txt`.
-- `Accepted` → filed → `final`; `Revise` → map to `/s/insync/capestart/bones/feedback_ub/` → `capestart_review`.
-
-Bbox→full segmentation workflow (cases whose lesions exist only as boxes; closes when empty):
-- `box_only` = the case has lesion boxes (CapeStart `.mrk.json` in `/s/insync/capestart/bones/segmentations/<case>/`, or boxes in `/t/datasets/bonescv`) and no full segmentation.
-- `map_draft` = full segmentation made from the boxes by `/home/ub/code/annotation_tools/tools/lesion_prompts` (nnInteractive, one label per box), awaiting the operator's check (batch 2: `/s/agent_rw/tmp/capestart_bone_nninteractive_20261122/queue/seg_batch2/`).
-- Operator check `Accepted` → map placed in `/t/datasets/bonescv/lms/`, case added to `/t/datasets/bonescv/manifest.txt`, the dataset spreadsheet marks the case done → `final`. The shared sheet's `ub_notes` follows the go-gated outbound pack.
-- Operator check `needs CapeStart` → map placed in `/s/insync/capestart/bones/feedback_ub/` → main stream at `capestart_review`.
-
-## Case moves (what changes where)
-SRC = `/t/datasets/bonescv/spreadsheets/bone_mets_moderate_burden.xls` (source sheet), shared = tab `cases` of `/s/insync/capestart/bones/bone_mets_moderate_burden_100.gdsheet`, OF = `/s/insync/capestart/bones`, DS = `/t/datasets/bonescv`. Writes to OF and the shared sheet happen only after the operator's `go <batch>`. The operator sometimes makes an update himself: check first, fill only what is missing.
-
-| move | trigger | files, folders and sheet cells that change |
-|---|---|---|
-| new case → `proposed` | agent, when A6 fires | proposal folder `/s/agent_rw/assets/capestart/proposal/bones/<yyyy-mm-dd>/` (CT JPGs + proposal sheet); no sheet edits |
-| `proposed` → `with_capestart` | operator approves | CT copied to `OF/images/<case>.nii.gz`; shared row added (`path`, `annotated`=`CS`, `date_added`, `report_*`); batch copy `DS/spreadsheets/capestart_bone_batch_<n>_<yyyy-mm-dd>.xlsx`; SRC `annotated`=`capestart` |
-| `proposed` → `with_operator` | operator takes the case | as above, but shared `annotated`=`UB`; SRC `annotated`=`other` |
-| `with_capestart` → `rad_review` | CapeStart returns | CapeStart writes `OF/segmentations/<case>/<case>.seg.nrrd`; the agent edits nothing |
-| `rad_review` → `capestart_review` | operator: Revise | shared `ub_notes`=`Revise …`; outcome row in `DS/spreadsheets/<batch sheet>_review.xlsx`; feedback assets in `OF/feedback_ub/` |
-| `rad_review` → `final` | operator: Accepted | shared `ub_notes`=`Accepted …`; review sheet row; image `DS/images/<case>.nii.gz`, label `DS/lms/<case>.nii.gz`, segmentation kept in `DS/segmentations/` with `OF/segmentations/<case>/` moved beside it; case ID appended to `DS/manifest.txt`; case removed from `OF/images/`; SRC `ub_notes`=`Accepted` |
-| `map_draft` → `final` (bbox→full segmentation) | operator: Accepted | label `DS/lms/<case>.nii.gz`; case ID appended to `DS/manifest.txt`; SRC `ub_notes`=`Accepted`; shared `ub_notes`=`Accepted …` in the next outbound pack |
-| `map_draft` → `capestart_review` (bbox→full segmentation) | operator: needs CapeStart | map to `OF/feedback_ub/<case>.seg.nrrd`; shared `ub_notes`=`Revise …` |
-
-Rows are never deleted from SRC or the shared sheet. A case is counted only once it is in `DS/manifest.txt` with its label in `DS/lms/`.
+States and moves: `/home/ub/code/capestart/.spec/CASE_STATES.md`.
 
 ## Open questions
 None.

@@ -8,7 +8,7 @@ Annotated: One spreadsheet containing string "_annotated" inside
 # Columns
 case_id
 path : full path to nifti file / dicom (folder)
-annotated: (empty)/capestart/other. Rows stay in the pending sheet; a filled `annotated` marks the case taken (moves: `WORKFLOW.md` § Case moves).
+annotated: (empty)/capestart/other. Rows stay in the pending sheet; a filled `annotated` marks the case taken (moves: `.spec/CASE_STATES.md` § Case moves).
 
 
 
